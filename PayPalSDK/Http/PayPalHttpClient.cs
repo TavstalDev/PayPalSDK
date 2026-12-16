@@ -173,7 +173,7 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
         if (_options.EnableCompression)
             _httpClient.DefaultRequestHeaders.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));
 
-        if (!_httpClient.DefaultRequestHeaders.UserAgent.Any())
+        if (_httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
         {
             var agent = _options.ApplicationName != null ? UserAgent.GetUserAgentHeader(_options.ApplicationName) : UserAgent.GetUserAgentHeader();
             _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(agent);
@@ -219,7 +219,7 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
         if (_options.EnableCompression)
             _httpClient.DefaultRequestHeaders.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));
 
-        if (!_httpClient.DefaultRequestHeaders.UserAgent.Any())
+        if (_httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
         {
             var agent = _options.ApplicationName != null ? UserAgent.GetUserAgentHeader(_options.ApplicationName) : UserAgent.GetUserAgentHeader();
             _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(agent);
