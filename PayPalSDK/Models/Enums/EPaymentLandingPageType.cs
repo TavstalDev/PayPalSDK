@@ -10,10 +10,13 @@ public enum EPaymentLandingPageType
 {
     /// <summary>Login landing page.</summary>
     LOGIN = 0,
+
     /// <summary>Guest checkout landing page.</summary>
     GUEST_CHECKOUT = 1,
+
     /// <summary>No preference landing page.</summary>
     NO_PREFERENCE = 2,
+
     /// <summary>Billing landing page.</summary>
     BILLING = 3
 }

@@ -10,8 +10,10 @@ public enum EShippingPreference
 {
     /// <summary>Shipping address retrieved from file.</summary>
     GET_FROM_FILE = 0,
+
     /// <summary>No shipping required.</summary>
     NO_SHIPPING = 1,
+
     /// <summary>Use the provided shipping address.</summary>
     SET_PROVIDED_ADDRESS = 2
 }

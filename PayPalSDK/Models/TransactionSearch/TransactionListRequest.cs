@@ -32,14 +32,17 @@ public class TransactionListRequest : HttpRequestBase<TransactionListResponseBod
     /// <param name="balanceAffectingRecordsOnly">Indicates whether only balance-affecting records should be returned. Defaults to <c>Y</c>.</param>
     /// <param name="pageSize">Number of records per page. Defaults to <c>100</c>.</param>
     /// <param name="pageNumber">One-based page index to retrieve. Defaults to <c>1</c>.</param>
-    public TransactionListRequest([StringLength(64, MinimumLength = 20)] string startDate, [StringLength(64, MinimumLength = 20)] string endDate, 
-        [StringLength(19, MinimumLength = 17)] string? transactionId = null, string? transactionType  = null,
-        string? transactionStatus  = null, string? transactionAmount  = null, string? transactionCurrency  = null, string? paymentInstrumentType  = null,
-        string? storeId = null, string? terminalId = null, string fields = "transaction_info", 
-        string balanceAffectingRecordsOnly = "Y", int pageSize = 100,  int pageNumber = 1) 
+    public TransactionListRequest([StringLength(64, MinimumLength = 20)] string startDate,
+        [StringLength(64, MinimumLength = 20)] string endDate,
+        [StringLength(19, MinimumLength = 17)] string? transactionId = null, string? transactionType = null,
+        string? transactionStatus = null, string? transactionAmount = null, string? transactionCurrency = null,
+        string? paymentInstrumentType = null,
+        string? storeId = null, string? terminalId = null, string fields = "transaction_info",
+        string balanceAffectingRecordsOnly = "Y", int pageSize = 100, int pageNumber = 1)
         : base(HttpMethod.Get, $"/v1/reporting/transactions")
     {
-        List<string> queryParams = [
+        List<string> queryParams =
+        [
             $"start_date={startDate}",
             $"end_date={endDate}"
         ];
@@ -48,14 +51,16 @@ public class TransactionListRequest : HttpRequestBase<TransactionListResponseBod
         if (!string.IsNullOrEmpty(transactionStatus)) queryParams.Add($"transaction_status={transactionStatus}");
         if (!string.IsNullOrEmpty(transactionAmount)) queryParams.Add($"transaction_amount={transactionAmount}");
         if (!string.IsNullOrEmpty(transactionCurrency)) queryParams.Add($"transaction_currency={transactionCurrency}");
-        if (!string.IsNullOrEmpty(paymentInstrumentType)) queryParams.Add($"payment_instrument_type={paymentInstrumentType}");
+        if (!string.IsNullOrEmpty(paymentInstrumentType))
+            queryParams.Add($"payment_instrument_type={paymentInstrumentType}");
         if (!string.IsNullOrEmpty(storeId)) queryParams.Add($"store_id={storeId}");
         if (!string.IsNullOrEmpty(terminalId)) queryParams.Add($"terminal_id={terminalId}");
-        if  (!string.IsNullOrEmpty(fields)) queryParams.Add($"fields={fields}");
-        if (!string.IsNullOrEmpty(balanceAffectingRecordsOnly)) queryParams.Add($"balance_affecting_records_only={balanceAffectingRecordsOnly}");
+        if (!string.IsNullOrEmpty(fields)) queryParams.Add($"fields={fields}");
+        if (!string.IsNullOrEmpty(balanceAffectingRecordsOnly))
+            queryParams.Add($"balance_affecting_records_only={balanceAffectingRecordsOnly}");
         if (pageSize != 100 && pageSize > 0) queryParams.Add($"page_size={pageSize}");
         if (pageNumber != 1 && pageNumber > 0) queryParams.Add($"page_number={pageNumber}");
-        
+
         var queryString = string.Join("&", queryParams);
         RequestUri = new Uri(RequestUri + "?" + queryString, UriKind.Relative);
     }

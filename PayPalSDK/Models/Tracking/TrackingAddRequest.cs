@@ -16,7 +16,7 @@ public class TrackingAddRequest : HttpRequestBase<TrackingAddResponseBody>
     /// <param name="body">
     /// The request payload containing the tracking information to add.
     /// </param>
-    public TrackingAddRequest(TrackingAddRequestBody body) 
+    public TrackingAddRequest(TrackingAddRequestBody body)
         : base(HttpMethod.Post, $"/v1/shipping/trackers")
     {
         // Serialize and attach the tracking payload using source-generated JSON metadata.

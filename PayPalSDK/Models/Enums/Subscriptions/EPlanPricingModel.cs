@@ -10,6 +10,7 @@ public enum EPlanPricingModel
 {
     /// <summary>Volume-based pricing.</summary>
     VOLUME = 0,
+
     /// <summary>Tiered pricing.</summary>
     TIERED = 1
 }

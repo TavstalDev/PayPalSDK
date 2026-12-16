@@ -16,7 +16,7 @@ public class ErrorResponse
     [FluentSkippable]
     [JsonPropertyName("name")]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a list of detailed error information objects related to this error response.
     /// </summary>
@@ -24,7 +24,7 @@ public class ErrorResponse
     [FluentSkippable]
     [JsonPropertyName("details")]
     public List<ErrorDetail>? Details { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a human-readable message describing the error.
     /// </summary>
@@ -32,7 +32,7 @@ public class ErrorResponse
     [FluentSkippable]
     [JsonPropertyName("message")]
     public string? Message { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the debug identifier for this error response.
     /// </summary>
@@ -40,7 +40,7 @@ public class ErrorResponse
     [FluentSkippable]
     [JsonPropertyName("debug_id")]
     public string? DebugId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a collection of <see cref="Link"/> objects related to this error response.
     /// </summary>
@@ -48,7 +48,7 @@ public class ErrorResponse
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Returns a formatted string representation of the error response.
     /// </summary>
@@ -58,12 +58,15 @@ public class ErrorResponse
     /// </returns>
     public override string ToString()
     {
-        return $"Name: {Name}, Message: {Message}, DebugId: {DebugId}, Details: [{string.Join(", ", Details ?? new List<ErrorDetail>())}]";
+        return
+            $"Name: {Name}, Message: {Message}, DebugId: {DebugId}, Details: [{string.Join(", ", Details ?? new List<ErrorDetail>())}]";
     }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

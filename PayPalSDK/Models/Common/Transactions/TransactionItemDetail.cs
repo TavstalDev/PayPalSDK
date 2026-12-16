@@ -20,7 +20,7 @@ public class TransactionItemDetail
     [JsonPropertyName("item_code")]
     [StringLength(1000)]
     public string? ItemCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the display name of the item.
     /// </summary>
@@ -29,7 +29,7 @@ public class TransactionItemDetail
     [JsonPropertyName("item_name")]
     [StringLength(200)]
     public string? ItemName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a detailed description of the item.
     /// </summary>
@@ -38,7 +38,7 @@ public class TransactionItemDetail
     [JsonPropertyName("item_description")]
     [StringLength(2000)]
     public string? ItemDescription { get; set; }
-    
+
     /// <summary>
     /// Gets or sets option data selected for the item (for example size, color, or variants).
     /// </summary>
@@ -47,7 +47,7 @@ public class TransactionItemDetail
     [JsonPropertyName("item_options")]
     [StringLength(4000)]
     public string? ItemOptions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the item quantity as provided by the API payload.
     /// </summary>
@@ -56,7 +56,7 @@ public class TransactionItemDetail
     [JsonPropertyName("item_quantity")]
     [StringLength(4000)]
     public string? ItemQuantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets tax amount entries applied to this item.
     /// </summary>
@@ -64,7 +64,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("tax_amounts")]
     public List<TaxAmount>? TaxAmounts { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice number associated with this item.
     /// </summary>
@@ -73,7 +73,7 @@ public class TransactionItemDetail
     [JsonPropertyName("invoice_number")]
     [StringLength(200)]
     public string? InvoiceNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets checkout option key/value pairs recorded for this item.
     /// </summary>
@@ -81,7 +81,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("checkout_options")]
     public List<CheckoutOption>? CheckoutOptions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the per-unit price of the item.
     /// </summary>
@@ -89,7 +89,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("item_unit_price")]
     public Money? ItemUnitPrice { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the base item amount before additional adjustments.
     /// </summary>
@@ -97,7 +97,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("item_amount")]
     public Money? ItemAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the discount amount applied to this item.
     /// </summary>
@@ -105,7 +105,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("discount_amount")]
     public Money? DiscountAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets an adjustment amount applied to the item.
     /// </summary>
@@ -113,7 +113,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("adjustment_amount")]
     public Money? AdjustmentAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the gift-wrap amount charged for the item.
     /// </summary>
@@ -121,7 +121,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("gift_wrap_amount")]
     public Money? GiftWrapAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tax percentage for this item as a numeric string.
     /// </summary>
@@ -131,7 +131,7 @@ public class TransactionItemDetail
     [StringLength(10)]
     [RegularExpression("^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$")]
     public string? TaxPercentage { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the standard shipping amount allocated to this item.
     /// </summary>
@@ -139,7 +139,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("basic_shipping_amount")]
     public Money? BasicShippingAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets any extra shipping amount allocated to this item.
     /// </summary>
@@ -147,7 +147,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("extra_shipping_amount")]
     public Money? ExtraShippingAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the handling amount charged for this item.
     /// </summary>
@@ -155,7 +155,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("handling_amount")]
     public Money? HandlingAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the insurance amount charged for this item.
     /// </summary>
@@ -163,7 +163,7 @@ public class TransactionItemDetail
     [FluentSkippable]
     [JsonPropertyName("insurance_amount")]
     public Money? InsuranceAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the final total amount for the item after applied components.
     /// </summary>
@@ -176,5 +176,7 @@ public class TransactionItemDetail
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(19, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

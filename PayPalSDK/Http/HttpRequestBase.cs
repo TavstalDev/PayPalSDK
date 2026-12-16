@@ -29,8 +29,8 @@ public abstract class HttpRequestBase
     /// <summary>
     /// Gets or sets the HTTP content sent with the request.
     /// </summary>
-    public HttpContent? Content { get; set;  }
-    
+    public HttpContent? Content { get; set; }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="HttpRequestBase"/> class.
     /// </summary>
@@ -100,8 +100,10 @@ public abstract class HttpRequestBase<T> : HttpRequestBase where T : class
     /// <param name="method">The HTTP method to be used for the request (e.g., GET, POST).</param>
     /// <param name="url">The URL to which the request will be sent.</param>
     protected HttpRequestBase(HttpMethod method, string url)
-        : base(method, url) { }
-    
+        : base(method, url)
+    {
+    }
+
     /// <summary>
     /// Asynchronously reads and deserializes the response body into <typeparamref name="T"/> using
     /// the SDK's source-generated <see cref="PayPalSDKJsonContext"/>.
@@ -115,15 +117,17 @@ public abstract class HttpRequestBase<T> : HttpRequestBase where T : class
     /// <exception cref="InvalidOperationException">
     /// Thrown when <typeparamref name="T"/> is not registered in <see cref="PayPalSDKJsonContext"/>.
     /// </exception>
-    public async Task<T?> GetResponseBodyAsync(HttpResponseMessage response, CancellationToken cancellationToken = default)
+    public async Task<T?> GetResponseBodyAsync(HttpResponseMessage response,
+        CancellationToken cancellationToken = default)
     {
         var typeInfo = (JsonTypeInfo<T>?)PayPalSDKJsonContext.Default.GetTypeInfo(typeof(T));
         if (typeInfo == null)
-            throw new InvalidOperationException($"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
+            throw new InvalidOperationException(
+                $"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
         return await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken: cancellationToken);
     }
-    
-    
+
+
     /// <summary>
     /// Asynchronously reads and deserializes the response body into <typeparamref name="T"/> using
     /// a caller-supplied <see cref="JsonTypeInfo{T}"/>.
@@ -138,6 +142,7 @@ public abstract class HttpRequestBase<T> : HttpRequestBase where T : class
     /// A task that resolves to the deserialized instance of <typeparamref name="T"/>,
     /// or <c>null</c> if the content is empty.
     /// </returns>
-    public async Task<T?> GetResponseBodyAsync(HttpResponseMessage response, JsonTypeInfo<T> jsonTypeInfo, CancellationToken cancellationToken = default) => 
+    public async Task<T?> GetResponseBodyAsync(HttpResponseMessage response, JsonTypeInfo<T> jsonTypeInfo,
+        CancellationToken cancellationToken = default) =>
         await response.Content.ReadFromJsonAsync(jsonTypeInfo, cancellationToken: cancellationToken);
 }

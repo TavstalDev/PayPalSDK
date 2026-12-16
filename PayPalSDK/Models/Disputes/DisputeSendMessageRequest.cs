@@ -23,7 +23,7 @@ public class DisputeSendMessageRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing the message content and related metadata.
     /// </param>
     public DisputeSendMessageRequest([StringLength(255)] string id, DisputeSendMessageRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/send-message")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/send-message")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeSendMessageRequestBody);

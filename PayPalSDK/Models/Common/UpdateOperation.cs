@@ -56,5 +56,7 @@ public class UpdateOperation
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

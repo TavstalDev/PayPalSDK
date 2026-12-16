@@ -45,7 +45,7 @@ public class Tax
     [JsonPropertyName("percent")]
     [RegularExpression("^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$")]
     public string? Percent { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the amount of tax applied to the payment.
     /// </summary>
@@ -58,5 +58,7 @@ public class Tax
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

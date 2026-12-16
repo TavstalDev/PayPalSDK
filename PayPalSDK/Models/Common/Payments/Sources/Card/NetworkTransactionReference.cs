@@ -60,5 +60,7 @@ public class NetworkTransactionReference
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

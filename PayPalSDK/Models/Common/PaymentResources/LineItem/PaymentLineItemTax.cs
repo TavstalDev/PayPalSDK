@@ -19,7 +19,7 @@ public class PaymentLineItemTax
     [JsonPropertyName("name")]
     [StringLength(127)]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the type or category of the tax.
     /// </summary>
@@ -27,7 +27,7 @@ public class PaymentLineItemTax
     [Required]
     [JsonPropertyName("type")]
     public EPaymentTaxType Type { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tax value as a string representation.
     /// </summary>
@@ -41,5 +41,7 @@ public class PaymentLineItemTax
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

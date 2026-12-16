@@ -43,7 +43,7 @@ public class InvoiceConfig
     [FluentSkippable]
     [JsonPropertyName("partial_payment")]
     public PartialPayment? PartialPayment { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether conditional rules are enabled for the invoice configuration.
     /// </summary>
@@ -83,7 +83,7 @@ public class InvoiceConfig
     [FluentSkippable]
     [JsonPropertyName("theme")]
     public InvoiceTheme? Theme { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the template ID used for the invoice.
     /// </summary>
@@ -100,5 +100,7 @@ public class InvoiceConfig
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(10, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

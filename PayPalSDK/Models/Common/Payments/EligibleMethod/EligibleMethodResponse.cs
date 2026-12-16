@@ -16,7 +16,7 @@ public class EligibleMethodResponse
     [FluentSkippable]
     [JsonPropertyName("eligible_methods")]
     public EligibleMethods? EligibleMethods { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a collection of payment tokens that can be used for future transactions.
     /// </summary>
@@ -29,5 +29,7 @@ public class EligibleMethodResponse
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

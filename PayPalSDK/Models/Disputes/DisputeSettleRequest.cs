@@ -23,7 +23,7 @@ public class DisputeSettleRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing adjudication details for the dispute settlement.
     /// </param>
     public DisputeSettleRequest([StringLength(255)] string id, DisputeSettleRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/adjudicate")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/adjudicate")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeSettleRequestBody);

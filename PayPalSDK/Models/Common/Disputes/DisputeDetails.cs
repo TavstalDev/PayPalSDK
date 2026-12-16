@@ -22,7 +22,7 @@ public class DisputeDetails
     [JsonPropertyName("dispute_id")]
     [StringLength(255)]
     public string? DisputeId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transactions associated with the dispute.
     /// </summary>
@@ -30,7 +30,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("disputed_transactions")]
     public List<DisputedTransaction>? DisputedTransactions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets an external reason code provided by upstream systems.
     /// </summary>
@@ -39,7 +39,7 @@ public class DisputeDetails
     [JsonPropertyName("external_reason_code")]
     [StringLength(2000)]
     public string? ExternalReasonCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets adjudication records created during dispute processing.
     /// </summary>
@@ -47,7 +47,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("adjudications")]
     public List<DisputeAdjudication>? Adjudications { get; set; }
-    
+
     /// <summary>
     /// Gets or sets fund movement records related to the dispute.
     /// </summary>
@@ -55,7 +55,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("fund_movements")]
     public List<DisputeFundMovement>? FundMovements { get; set; }
-    
+
     /// <summary>
     /// Gets or sets messages exchanged within the dispute conversation.
     /// </summary>
@@ -63,7 +63,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("messages")]
     public List<DisputeMessage>? Messages { get; set; }
-    
+
     /// <summary>
     /// Gets or sets evidence submitted for the dispute.
     /// </summary>
@@ -71,7 +71,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("evidences")]
     public List<Evidence>? Evidences { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional supporting information attached to the dispute.
     /// </summary>
@@ -79,7 +79,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("supporting_info")]
     public List<DisputeSupportingInfo>? SupportingInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets HATEOAS links related to dispute operations.
     /// </summary>
@@ -87,7 +87,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the dispute creation timestamp in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -95,9 +95,10 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("create_time")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CreateTime { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the most recent update timestamp in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -105,9 +106,10 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("update_time")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? UpdateTime { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the normalized reason code for the dispute.
     /// </summary>
@@ -115,7 +117,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("reason")]
     public EDisputeReason? Reason { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the current status code of the dispute.
     /// </summary>
@@ -123,7 +125,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("status")]
     public EDisputeStatus? Status { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the monetary amount currently in dispute.
     /// </summary>
@@ -131,7 +133,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("dispute_amount")]
     public Money? DisputeAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets asset-level details related to the disputed amount.
     /// </summary>
@@ -139,13 +141,13 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("dispute_asset")]
     public Asset? DisputeAsset { get; set; }
-    
+
     // TODO: Add fee_policy, It is an object but I can't find what should be in it.
     /*[JsonPropertyName("fee_policy")]
     [FluentMember(15)]
     [FluentSkippable]
     public object? FeePolicy { get; set; }*/
-    
+
     /// <summary>
     /// Gets or sets the final or interim dispute outcome information.
     /// </summary>
@@ -153,7 +155,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("dispute_outcome")]
     public DisputeOutcome? DisputeOutcome { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the dispute lifecycle stage code.
     /// </summary>
@@ -161,7 +163,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("dispute_life_cycle_stage")]
     public EDisputeLifeCycleStage? LifeCycleStage { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the channel through which the dispute was initiated.
     /// </summary>
@@ -169,7 +171,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("dispute_channel")]
     public EDisputeChannel? Channel { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional dispute extension data.
     /// </summary>
@@ -177,7 +179,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("extensions")]
     public DisputeExtensions? Extensions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the buyer response due date in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -185,9 +187,10 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("buyer_response_due_date")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? BuyerResponseDueDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the seller response due date in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -195,9 +198,10 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("seller_response_due_date")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? SellerResponseDueDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the current offer details in the dispute flow.
     /// </summary>
@@ -205,7 +209,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("offer")]
     public DisputeOffer? Offer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets refund information associated with the dispute.
     /// </summary>
@@ -213,7 +217,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("refund_details")]
     public DisputeRefundDetails? RefundDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets communication metadata and conversation details for the dispute.
     /// </summary>
@@ -221,7 +225,7 @@ public class DisputeDetails
     [FluentSkippable]
     [JsonPropertyName("communication_details")]
     public DisputeCommunicationDetails? CommunicationDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the set of response actions currently available to the caller.
     /// </summary>
@@ -234,5 +238,7 @@ public class DisputeDetails
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(26, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -57,7 +57,7 @@ public class TrackingItem
     [JsonPropertyName("url")]
     [StringLength(2048)]
     public string? Url { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the image URL of the item.
     /// </summary>
@@ -69,7 +69,7 @@ public class TrackingItem
     [JsonPropertyName("image_url")]
     [StringLength(2048)]
     public string? ImageUrl { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the Universal Product Code (UPC) of the item.
     /// </summary>
@@ -85,5 +85,7 @@ public class TrackingItem
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

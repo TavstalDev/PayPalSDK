@@ -98,7 +98,8 @@ public class AuthorizedPaymentBody
     [FluentSkippable]
     [JsonPropertyName("expiration_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? ExpirationTime { get; set; }
 
     /// <summary>
@@ -109,7 +110,8 @@ public class AuthorizedPaymentBody
     [FluentSkippable]
     [JsonPropertyName("create_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CreateTime { get; set; }
 
     /// <summary>
@@ -120,7 +122,8 @@ public class AuthorizedPaymentBody
     [FluentSkippable]
     [JsonPropertyName("update_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? UpdateTime { get; set; }
 
     /// <summary>
@@ -138,12 +141,12 @@ public class AuthorizedPaymentBody
     [FluentSkippable]
     [JsonPropertyName("payee")]
     public Payee? Payee { get; set; }
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="ExpirationTime"/>, if valid.
     /// </summary>
     public DateTime? ExpirationTimeAsDateTime => DateTimeHelper.FromISO8601(ExpirationTime);
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="UpdateTime"/>, if valid.
     /// </summary>
@@ -153,5 +156,7 @@ public class AuthorizedPaymentBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(14, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

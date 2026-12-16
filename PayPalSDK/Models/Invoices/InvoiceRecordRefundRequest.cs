@@ -15,7 +15,8 @@ public class InvoiceRecordRefundRequest : HttpRequestBase<InvoiceRecordRefundBod
     /// </summary>
     /// <param name="invoiceId">The identifier of the invoice for which the refund is being recorded.</param>
     /// <param name="body">The refund details to submit to the API.</param>
-    public InvoiceRecordRefundRequest(string invoiceId, InvoiceRecordRefundRequestBody body) : base(HttpMethod.Post, $"v2/invoicing/invoices/{invoiceId}/refunds")
+    public InvoiceRecordRefundRequest(string invoiceId, InvoiceRecordRefundRequestBody body) : base(HttpMethod.Post,
+        $"v2/invoicing/invoices/{invoiceId}/refunds")
     {
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.InvoiceRecordRefundRequestBody);
     }

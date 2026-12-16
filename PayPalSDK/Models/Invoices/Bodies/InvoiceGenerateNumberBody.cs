@@ -18,7 +18,7 @@ public class InvoiceGenerateNumberBody
     [JsonPropertyName("invoice_number")]
     [StringLength(25)]
     public string? InvoiceNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice identifier.
     /// </summary>
@@ -32,5 +32,7 @@ public class InvoiceGenerateNumberBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

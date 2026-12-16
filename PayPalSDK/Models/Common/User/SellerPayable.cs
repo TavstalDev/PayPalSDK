@@ -79,5 +79,7 @@ public class SellerPayable
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

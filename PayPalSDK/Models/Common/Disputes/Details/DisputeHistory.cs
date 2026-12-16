@@ -19,7 +19,7 @@ public class DisputeHistory
     [FluentSkippable]
     [JsonPropertyName("actor")]
     public EDisputeActor? Actor { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the event type describing the history entry.
     /// </summary>
@@ -27,7 +27,7 @@ public class DisputeHistory
     [FluentSkippable]
     [JsonPropertyName("event_type")]
     public EDisputeEventType? EventType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets optional notes associated with the event.
     /// </summary>
@@ -36,7 +36,7 @@ public class DisputeHistory
     [JsonPropertyName("notes")]
     [StringLength(2000)]
     public string? Notes { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the time the offer-related event occurred, in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -44,9 +44,10 @@ public class DisputeHistory
     [FluentSkippable]
     [JsonPropertyName("offer_time")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? OfferTime { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the offer type associated with this history event.
     /// </summary>
@@ -54,7 +55,7 @@ public class DisputeHistory
     [FluentSkippable]
     [JsonPropertyName("offer_type")]
     public EDisputeOffer? OfferType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the monetary offer amount associated with the event.
     /// </summary>
@@ -62,7 +63,7 @@ public class DisputeHistory
     [FluentSkippable]
     [JsonPropertyName("offer_amount")]
     public Money? OfferAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the dispute lifecycle stage at the time of the event.
     /// </summary>
@@ -75,5 +76,7 @@ public class DisputeHistory
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(7, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

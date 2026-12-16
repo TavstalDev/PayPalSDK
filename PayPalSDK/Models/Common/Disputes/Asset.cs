@@ -19,7 +19,7 @@ public class Asset
     [RegularExpression("^[0-9A-Za-z]{1,10}$")]
     [Required]
     public string? AssetSymbol { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the human-readable asset quantity as a decimal string.
     /// </summary>
@@ -29,7 +29,7 @@ public class Asset
     [StringLength(40)]
     [RegularExpression("^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$")]
     public string? Quantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the asset quantity expressed in the smallest subunits.
     /// </summary>
@@ -39,7 +39,7 @@ public class Asset
     [StringLength(81)]
     [RegularExpression("^-?[0-9]+$")]
     public string? QuantityInSubunits { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the number of decimal places supported by the asset.
     /// </summary>
@@ -52,5 +52,7 @@ public class Asset
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

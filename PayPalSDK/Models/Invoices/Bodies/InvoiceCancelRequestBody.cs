@@ -16,7 +16,7 @@ public class InvoiceCancelRequestBody
     [FluentSkippable]
     [JsonPropertyName("send_to_invoicer")]
     public bool SendToInvoicer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether a notification should be sent to the recipient.
     /// </summary>
@@ -24,7 +24,7 @@ public class InvoiceCancelRequestBody
     [FluentSkippable]
     [JsonPropertyName("send_to_recipient")]
     public bool SendToRecipient { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of additional recipient email addresses.
     /// </summary>
@@ -37,5 +37,7 @@ public class InvoiceCancelRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

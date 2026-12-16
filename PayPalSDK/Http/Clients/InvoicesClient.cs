@@ -13,7 +13,9 @@ public sealed class InvoicesClient : ClientBase
     /// Initializes a new instance of the <see cref="InvoicesClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public InvoicesClient(IPayPalHttpClient client) : base(client) { }
+    public InvoicesClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a draft invoice.
@@ -76,7 +78,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing <see cref="InvoiceListBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<InvoiceListBody, ErrorResponse>> ListAsync(string? fields = null, int page = 1, int pageSize = 20, bool totalRequired = false, 
+    public async Task<Result<InvoiceListBody, ErrorResponse>> ListAsync(string? fields = null, int page = 1,
+        int pageSize = 20, bool totalRequired = false,
         CancellationToken cancellationToken = default)
     {
         var request = new InvoiceListRequest(fields, page, pageSize, totalRequired);
@@ -95,7 +98,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing the updated <see cref="InvoiceBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<InvoiceBody, ErrorResponse>> UpdateAsync(string invoiceId, InvoiceUpdateRequestBody body, bool sendToRecipient = true, bool sendToInvoicer = true,
+    public async Task<Result<InvoiceBody, ErrorResponse>> UpdateAsync(string invoiceId, InvoiceUpdateRequestBody body,
+        bool sendToRecipient = true, bool sendToInvoicer = true,
         CancellationToken cancellationToken = default)
     {
         var request = new InvoiceUpdateRequest(invoiceId, body);
@@ -112,7 +116,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing <see cref="InvoiceRecordPaymentBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<InvoiceRecordPaymentBody, ErrorResponse>> RecordPaymentAsync(string invoiceId, InvoiceRecordPaymentRequestBody body,
+    public async Task<Result<InvoiceRecordPaymentBody, ErrorResponse>> RecordPaymentAsync(string invoiceId,
+        InvoiceRecordPaymentRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new InvoiceRecordPaymentRequest(invoiceId, body);
@@ -146,7 +151,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing <see langword="true"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<bool, ErrorResponse>> SendReminderAsync(string invoiceId, InvoiceSendReminderRequestBody body,
+    public async Task<Result<bool, ErrorResponse>> SendReminderAsync(string invoiceId,
+        InvoiceSendReminderRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new InvoiceSendReminderRequest(invoiceId, body);
@@ -229,7 +235,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing <see cref="InvoiceGenerateNumberBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<InvoiceGenerateNumberBody, ErrorResponse>> GenerateNumberAsync(bool fetchId = false, CancellationToken cancellationToken = default)
+    public async Task<Result<InvoiceGenerateNumberBody, ErrorResponse>> GenerateNumberAsync(bool fetchId = false,
+        CancellationToken cancellationToken = default)
     {
         var request = new InvoiceGenerateNumberRequest(fetchId);
         return await ExecuteAsync(request, cancellationToken);
@@ -247,7 +254,8 @@ public sealed class InvoicesClient : ClientBase
     /// A result containing <see cref="InvoiceSearchBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<InvoiceSearchBody, ErrorResponse>> SearchAsync(int page = 1, int pageSize = 10, bool totalRequired = false, InvoiceListRequestBody? body = null,
+    public async Task<Result<InvoiceSearchBody, ErrorResponse>> SearchAsync(int page = 1, int pageSize = 10,
+        bool totalRequired = false, InvoiceListRequestBody? body = null,
         CancellationToken cancellationToken = default)
     {
         var request = new InvoiceSearchRequest(page, pageSize, totalRequired, body);

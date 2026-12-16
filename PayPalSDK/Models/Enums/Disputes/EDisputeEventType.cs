@@ -10,8 +10,10 @@ public enum EDisputeEventType
 {
     /// <summary>An offer has been proposed.</summary>
     PROPOSED = 0,
+
     /// <summary>The offer was accepted.</summary>
     ACCEPTED = 1,
+
     /// <summary>The operation was denied.</summary>
     DENIED = 2
 }

@@ -10,6 +10,7 @@ public enum EDisputeIssueType
 {
     /// <summary>Product-related issue.</summary>
     PRODUCT = 0,
+
     /// <summary>Service-related issue.</summary>
     SERVICE = 1
 }

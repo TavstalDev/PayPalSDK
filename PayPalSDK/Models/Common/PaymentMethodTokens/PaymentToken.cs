@@ -21,7 +21,7 @@ public class PaymentToken
     [StringLength(36)]
     [RegularExpression("^[0-9a-zA-Z_-]+$")]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment source details associated with this token.
     /// </summary>
@@ -29,7 +29,7 @@ public class PaymentToken
     [FluentSkippable]
     [JsonPropertyName("payment_source")]
     public PaymentSource? PaymentSource { get; set; }
-    
+
     /// <summary>
     /// Gets or sets HATEOAS links related to this payment token resource.
     /// </summary>
@@ -37,7 +37,7 @@ public class PaymentToken
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets or sets customer information associated with this payment token.
     /// </summary>
@@ -50,5 +50,7 @@ public class PaymentToken
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

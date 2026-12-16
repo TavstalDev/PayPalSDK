@@ -45,7 +45,7 @@ public class Address
     [JsonPropertyName("address_line_3")]
     [StringLength(100)]
     public string? AddressLineThree { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the administrative area (e.g., state or province).
     /// </summary>
@@ -69,7 +69,7 @@ public class Address
     [JsonPropertyName("admin_area_2")]
     [StringLength(120)]
     public string? AdminAreaTwo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the third administrative area line of the address.
     /// </summary>
@@ -117,7 +117,7 @@ public class Address
     [JsonPropertyName("country_code")]
     [StringLength(2)]
     public string? CountryCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the structured address details.
     /// </summary>
@@ -135,5 +135,7 @@ public class Address
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(10, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

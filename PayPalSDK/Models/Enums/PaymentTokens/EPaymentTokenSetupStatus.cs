@@ -12,18 +12,22 @@ public enum EPaymentTokenSetupStatus
     /// The resource has been created.
     /// </summary>
     CREATED = 0,
+
     /// <summary>
     /// Payer action is required to proceed.
     /// </summary>
     PAYER_ACTION_REQUIRED = 1,
+
     /// <summary>
     /// The resource has been approved.
     /// </summary>
     APPROVED = 2,
+
     /// <summary>
     /// The payment method has been vaulted.
     /// </summary>
     VAULTED = 3,
+
     /// <summary>
     /// The resource has been tokenized.
     /// </summary>

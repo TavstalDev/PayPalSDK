@@ -19,7 +19,7 @@ public class EligibleCustomer
     [JsonPropertyName("country_code")]
     [StringLength(2)]
     public string? CountryCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the client channel information associated with the customer.
     /// </summary>
@@ -27,7 +27,7 @@ public class EligibleCustomer
     [FluentSkippable]
     [JsonPropertyName("channel")]
     public EligibleChannel? Channel { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the customer identifier.
     /// </summary>
@@ -36,7 +36,7 @@ public class EligibleCustomer
     [JsonPropertyName("id")]
     [StringLength(36)]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the customer's phone number.
     /// </summary>
@@ -48,5 +48,7 @@ public class EligibleCustomer
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

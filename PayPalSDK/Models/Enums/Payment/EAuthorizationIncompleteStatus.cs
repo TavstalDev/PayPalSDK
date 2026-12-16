@@ -10,6 +10,7 @@ public enum EAuthorizationIncompleteStatus
 {
     /// <summary>The authorization is pending manual review.</summary>
     PENDING_REVIEW = 0,
+
     /// <summary>Declined by risk or fraud filters.</summary>
     DECLINED_BY_RISK_FRAUD_FILTERS = 1
 }

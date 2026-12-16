@@ -19,7 +19,7 @@ public class MerchandizeDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("issue_type")]
     public EDisputeIssueType? IssueType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets product-specific dispute details.
     /// </summary>
@@ -27,7 +27,7 @@ public class MerchandizeDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("product_details")]
     public ProductDetails? ProductDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets service-specific dispute details.
     /// </summary>
@@ -35,7 +35,7 @@ public class MerchandizeDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("service_details")]
     public ServiceDetails? ServiceDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets cancellation-related dispute details.
     /// </summary>
@@ -43,7 +43,7 @@ public class MerchandizeDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("cancellation_details")]
     public CancellationDetails? CancellationDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the return shipping address associated with the dispute.
     /// </summary>
@@ -56,5 +56,7 @@ public class MerchandizeDisputeProperties
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

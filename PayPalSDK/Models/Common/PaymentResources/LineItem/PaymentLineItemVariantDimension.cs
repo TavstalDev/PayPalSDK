@@ -18,7 +18,7 @@ public class PaymentLineItemVariantDimension
     [StringLength(64)]
     [Required]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether this is the primary variant dimension.
     /// </summary>
@@ -26,7 +26,7 @@ public class PaymentLineItemVariantDimension
     [Required]
     [JsonPropertyName("primary")]
     public bool? Primary { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the available options for this variant dimension.
     /// </summary>
@@ -39,5 +39,7 @@ public class PaymentLineItemVariantDimension
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

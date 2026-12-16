@@ -18,7 +18,7 @@ public class MoneyRange
     [JsonPropertyName("lower_amount")]
     [Required]
     public Money? LowerAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the upper bound of the monetary range.
     /// </summary>
@@ -31,5 +31,7 @@ public class MoneyRange
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

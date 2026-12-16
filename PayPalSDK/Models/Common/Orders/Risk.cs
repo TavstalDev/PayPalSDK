@@ -26,5 +26,7 @@ public class Risk
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(1, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

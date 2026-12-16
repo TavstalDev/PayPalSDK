@@ -12,18 +12,22 @@ public enum EPhoneType
     /// A fax number.
     /// </summary>
     FAX = 0,
+
     /// <summary>
     /// A home phone number.
     /// </summary>
     HOME = 1,
+
     /// <summary>
     /// A mobile phone number.
     /// </summary>
     MOBILE = 2,
+
     /// <summary>
     /// A phone number of another type.
     /// </summary>
     OTHER = 3,
+
     /// <summary>
     /// A pager number.
     /// </summary>

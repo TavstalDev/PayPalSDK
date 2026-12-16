@@ -18,7 +18,7 @@ public class Evidence
     [FluentSkippable]
     [JsonPropertyName("evidence_type")]
     public EDisputeEvidenceType? EvidenceType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of evidence documents associated with the evidence. This property can be null and represents the collection of documents supporting the evidence.
     /// </summary>
@@ -26,7 +26,7 @@ public class Evidence
     [FluentSkippable]
     [JsonPropertyName("documents")]
     public List<EvidenceDocument>? Documents { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the notes related to the evidence. This property can be null and has a maximum length of 2000 characters.
     /// </summary>
@@ -35,7 +35,7 @@ public class Evidence
     [JsonPropertyName("notes")]
     [StringLength(2000)]
     public string? Notes { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the item ID associated with the evidence. This property can be null and has a maximum length of 255 characters.
     /// </summary>
@@ -44,7 +44,7 @@ public class Evidence
     [JsonPropertyName("item_id")]
     [StringLength(255)]
     public string? ItemId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of evidence information associated with the evidence. This property can be null and represents additional details or metadata related to the evidence.
     /// </summary>
@@ -57,5 +57,7 @@ public class Evidence
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

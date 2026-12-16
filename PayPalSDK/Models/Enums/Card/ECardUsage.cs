@@ -10,8 +10,10 @@ public enum ECardUsage
 {
     /// <summary>First usage of the card.</summary>
     FIRST = 0,
+
     /// <summary>Subsequent usage of the card.</summary>
     SUBSEQUENT = 1,
+
     /// <summary>Derived usage type.</summary>
     DERIVED = 2
 }

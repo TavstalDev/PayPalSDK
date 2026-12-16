@@ -22,7 +22,7 @@ public class OrderUpdateCallbackRequestBody
     [FluentSkippable]
     [JsonPropertyName("shipping_address")]
     public Shipping? ShippingAddress { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the selected shipping option for the order update callback.
     /// </summary>
@@ -33,7 +33,7 @@ public class OrderUpdateCallbackRequestBody
     [FluentSkippable]
     [JsonPropertyName("shipping_option")]
     public ShippingOption? ShippingOption { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the purchase units included in the order update callback.
     /// </summary>
@@ -51,5 +51,7 @@ public class OrderUpdateCallbackRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

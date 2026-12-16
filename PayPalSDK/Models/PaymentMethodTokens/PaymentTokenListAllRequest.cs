@@ -18,10 +18,11 @@ public class PaymentTokenListAllRequest : HttpRequestBase<PaymentTokenListAllRes
     /// <param name="totalRequired">
     /// A boolean indicating total number of items (total_items) and pages (total_pages) are expected to be returned in the response.
     /// </param>
-    public PaymentTokenListAllRequest(string customerId, int pageSize = 5, int page = 1, bool totalRequired = false) 
+    public PaymentTokenListAllRequest(string customerId, int pageSize = 5, int page = 1, bool totalRequired = false)
         : base(HttpMethod.Get, $"/v3/vault/payment-tokens")
     {
-        List<string> queryParams = [
+        List<string> queryParams =
+        [
             $"customer_id={customerId}",
             $"page_size={pageSize}",
             $"page={page}",
@@ -41,5 +42,4 @@ public class PaymentTokenListAllRequest : HttpRequestBase<PaymentTokenListAllRes
         Headers.Add("PayPal-Partner-Attribution-Id", paypalPartnerAttributionId);
         return this;
     }
-    
 }

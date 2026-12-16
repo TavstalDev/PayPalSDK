@@ -12,22 +12,27 @@ public enum EDisputeStatus
     /// The dispute is open.
     /// </summary>
     OPEN = 0,
+
     /// <summary>
     /// Waiting for the buyer to respond.
     /// </summary>
     WAITING_FOR_BUYER_RESPONSE = 1,
+
     /// <summary>
     /// Waiting for the seller to respond.
     /// </summary>
     WAITING_FOR_SELLER_RESPONSE = 2,
+
     /// <summary>
     /// The dispute is under review.
     /// </summary>
     UNDER_REVIEW = 3,
+
     /// <summary>
     /// The dispute has been resolved.
     /// </summary>
     RESOLVED = 4,
+
     /// <summary>
     /// Other payment method or reason.
     /// </summary>

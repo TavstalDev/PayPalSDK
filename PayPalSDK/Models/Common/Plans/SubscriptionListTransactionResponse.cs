@@ -16,7 +16,7 @@ public class SubscriptionListTransactionResponse
     [FluentSkippable]
     [JsonPropertyName("transactions")]
     public List<Transaction>? Transactions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the hypermedia links associated with this subscription transaction list response.
     /// </summary>
@@ -29,5 +29,7 @@ public class SubscriptionListTransactionResponse
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

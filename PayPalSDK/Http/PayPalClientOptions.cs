@@ -17,7 +17,7 @@ public class PayPalClientOptions
     [FluentMember(0)]
     [FluentSkippable]
     public string? RefreshToken { get; set; }
-    
+
     /// <summary>
     /// An optional application name included in the <c>User-Agent</c> header.
     /// Defaults to <c>"Tavstal/PayPalSDK"</c> when omitted.
@@ -25,7 +25,7 @@ public class PayPalClientOptions
     [FluentMember(1)]
     [FluentSkippable]
     public string? ApplicationName { get; set; }
-    
+
     /// <summary>
     /// The HTTP request timeout applied to every API call.
     /// Includes the time to acquire a connection, send the request, and receive the response headers.
@@ -34,7 +34,7 @@ public class PayPalClientOptions
     [FluentMember(2)]
     [FluentSkippable]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(120);
-    
+
     /// <summary>
     /// The maximum number of bytes to buffer for the response content.
     /// Responses larger than this threshold trigger an <see cref="InvalidOperationException"/>.
@@ -43,7 +43,7 @@ public class PayPalClientOptions
     [FluentMember(3)]
     [FluentSkippable]
     public long MaxResponseContentBufferSize { get; set; } = 1024 * 1024 * 2;
-    
+
     /// <summary>
     /// The maximum number of concurrent HTTP connections allowed per remote server.
     /// Controls connection pooling; higher values reduce latency under high concurrency.
@@ -61,8 +61,8 @@ public class PayPalClientOptions
     /// </summary>
     [FluentMember(5)]
     [FluentSkippable]
-    public int MaxRetries { get; set; } = 3; 
-    
+    public int MaxRetries { get; set; } = 3;
+
     /// <summary>
     /// The base delay between retry attempts.
     /// Each subsequent retry doubles this value (exponential backoff).
@@ -72,7 +72,7 @@ public class PayPalClientOptions
     [FluentMember(6)]
     [FluentSkippable]
     public TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(1);
-    
+
     /// <summary>
     /// When <c>true</c>, the client automatically decompresses GZip and Deflate responses
     /// and adds the <c>Accept-Encoding: gzip</c> request header.
@@ -82,7 +82,7 @@ public class PayPalClientOptions
     [FluentMember(7)]
     [FluentSkippable]
     public bool EnableCompression { get; set; } = true;
-    
+
     /// <summary>
     /// When <c>true</c>, HTTP 429 (Too Many Requests) responses are retried up to <see cref="MaxRetries"/> times.
     /// The 429 response's <c>Retry-After</c> header takes precedence over <see cref="RetryDelay"/> when present.
@@ -92,7 +92,7 @@ public class PayPalClientOptions
     [FluentMember(8)]
     [FluentSkippable]
     public bool RetryOnRateLimit { get; set; } = true;
-    
+
     /// <summary>
     /// An optional web proxy used for all outgoing HTTP requests.
     /// When <c>null</c>, the system default proxy is used.
@@ -100,10 +100,12 @@ public class PayPalClientOptions
     [FluentMember(9)]
     [FluentSkippable]
     public IWebProxy? Proxy { get; set; }
-    
+
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(10, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

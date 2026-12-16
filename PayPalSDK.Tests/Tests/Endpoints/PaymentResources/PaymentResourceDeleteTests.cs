@@ -7,14 +7,17 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.PaymentResources;
 
 public class PaymentResourceDeleteTests : TestBase
 {
-    public PaymentResourceDeleteTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/PaymentResources/Delete/sample1.json"]) { }
-    
+    public PaymentResourceDeleteTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/PaymentResources/Delete/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Delete payment resource by id")]
     public async Task PaymentResourceDelete_Sample1()
     {
         var resource = _resources[0];
         var client = FakeHttpHelpers.CreateClient(resource.Responder);
-        
+
         var request = new PaymentResourceDeleteRequest("PLB-X7MNK9P2QR8T");
 
         var response = await client.SendAsync(request);

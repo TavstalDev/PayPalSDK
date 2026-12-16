@@ -18,18 +18,20 @@ public class CurrencyExchangeCreateRequestBody
     [JsonPropertyName("organization")]
     [StringLength(maximumLength: 100, MinimumLength = 2)]
     public string? Organization { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the collection of quote items to be processed for currency exchange.
     /// </summary>
     [FluentMember(0)]
     [Required]
     [JsonPropertyName("quote_items")]
-    public List<CurrencyExchangeQuoteItem>?  QuoteItems { get; set; }
+    public List<CurrencyExchangeQuoteItem>? QuoteItems { get; set; }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -7,11 +7,11 @@
         <IsPackable>false</IsPackable>
         <RootNamespace>Tavstal.PayPalSDK.Tests</RootNamespace>
         <AssemblyName>Tavstal.PayPalSDK.Tests</AssemblyName>
-      
 
-      <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-      <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
-      <EnableAotAnalyzer>true</EnableAotAnalyzer>
+
+        <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+        <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+        <EnableAotAnalyzer>true</EnableAotAnalyzer>
     </PropertyGroup>
 
     <ItemGroup>
@@ -20,7 +20,7 @@
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/>
         <PackageReference Include="xunit" Version="2.9.3"/>
         <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4"/>
-        <PackageReference Include="M31.FluentApi" Version="2.1.0" />
+        <PackageReference Include="M31.FluentApi" Version="2.1.0"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -29,15 +29,15 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\PayPalSDK\PayPalSDK.csproj" />
+        <ProjectReference Include="..\PayPalSDK\PayPalSDK.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="Resources/**/*.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Resources/**/*.json" CopyToOutputDirectory="PreserveNewest"/>
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Tests\Endpoints\" />
+        <Folder Include="Tests\Endpoints\"/>
     </ItemGroup>
 
 </Project>

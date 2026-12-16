@@ -10,6 +10,7 @@ public enum EDisputeReturnMode
 {
     /// <summary>Return shipped back.</summary>
     SHIPPED = 0,
+
     /// <summary>Cancellation or contact in person.</summary>
     IN_PERSON = 1
 }

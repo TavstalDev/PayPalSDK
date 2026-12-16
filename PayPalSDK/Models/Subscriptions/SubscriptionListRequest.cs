@@ -21,8 +21,10 @@ public class SubscriptionListRequest : HttpRequestBase<SubscriptionListResponse>
     /// <param name="pageSize">The number of subscriptions to return per page. Defaults to 10.</param>
     /// <param name="page">The page number of results to return (1-indexed). Defaults to 1.</param>
     /// <param name="customerIds">Optional array of customer IDs to filter subscriptions by customer.</param>
-    public SubscriptionListRequest(string? planIds = null, string? statuses = null, string? createdAfter = null, string? createdBefore = null, 
-        string? updatedAfter = null, string? updatedBefore = null, string? filter = null, int pageSize = 10, int page = 1, string[]? customerIds = null)
+    public SubscriptionListRequest(string? planIds = null, string? statuses = null, string? createdAfter = null,
+        string? createdBefore = null,
+        string? updatedAfter = null, string? updatedBefore = null, string? filter = null, int pageSize = 10,
+        int page = 1, string[]? customerIds = null)
         : base(HttpMethod.Get, $"/v1/billing/subscriptions")
     {
         List<string> queryParams = [];
@@ -34,9 +36,9 @@ public class SubscriptionListRequest : HttpRequestBase<SubscriptionListResponse>
         if (updatedBefore != null) queryParams.Add($"status_updated_before={updatedBefore}");
         if (filter != null) queryParams.Add($"filter={filter}");
         if (customerIds is { Length: > 0 }) queryParams.Add($"customer_ids={string.Join(",", customerIds)}");
-        if (page > 1)  queryParams.Add($"page={page}");
+        if (page > 1) queryParams.Add($"page={page}");
         if (pageSize != 10) queryParams.Add($"page_size={pageSize}");
-        
+
         var queryString = string.Join("&", queryParams);
         RequestUri = new Uri(RequestUri + "?" + queryString, UriKind.Relative);
     }

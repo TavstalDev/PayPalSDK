@@ -20,7 +20,7 @@ public class PlanPricingTier
     [FluentSkippable]
     [JsonPropertyName("starting_quantity")]
     public string? StartingQuantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the ending quantity for this pricing tier.
     /// </summary>
@@ -31,7 +31,7 @@ public class PlanPricingTier
     [FluentSkippable]
     [JsonPropertyName("ending_quantity")]
     public string? EndingQuantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the price amount for this pricing tier.
     /// </summary>
@@ -48,5 +48,7 @@ public class PlanPricingTier
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

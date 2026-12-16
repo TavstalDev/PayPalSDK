@@ -15,7 +15,8 @@ public class InvoiceCancelRequest : HttpRequestBase
     /// </summary>
     /// <param name="invoiceId">The identifier of the invoice to cancel.</param>
     /// <param name="body">The cancellation options and recipient settings for the request.</param>
-    public InvoiceCancelRequest(string invoiceId, InvoiceCancelRequestBody body) : base(HttpMethod.Post, $"/v2/invoicing/invoices/{invoiceId}/cancel")
+    public InvoiceCancelRequest(string invoiceId, InvoiceCancelRequestBody body) : base(HttpMethod.Post,
+        $"/v2/invoicing/invoices/{invoiceId}/cancel")
     {
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.InvoiceCancelRequestBody);
     }

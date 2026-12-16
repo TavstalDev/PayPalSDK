@@ -16,8 +16,10 @@ public class PaymentTokenDeleteRequest : HttpRequestBase
     /// The unique identifier of the payment token to delete.
     /// Must not exceed 36 characters.
     /// </param>
-    public PaymentTokenDeleteRequest([StringLength(36)] string id) 
-        : base(HttpMethod.Delete, $"/v3/vault/payment-tokens/{id}") { }
+    public PaymentTokenDeleteRequest([StringLength(36)] string id)
+        : base(HttpMethod.Delete, $"/v3/vault/payment-tokens/{id}")
+    {
+    }
 
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
@@ -29,5 +31,4 @@ public class PaymentTokenDeleteRequest : HttpRequestBase
         Headers.Add("PayPal-Partner-Attribution-Id", paypalPartnerAttributionId);
         return this;
     }
-    
 }

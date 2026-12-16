@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Webhooks;
 
 public class WebhooksVerifyTests : TestBase
 {
-    public WebhooksVerifyTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Webhooks/Verify/sample1.json"]) { }
-    
+    public WebhooksVerifyTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Webhooks/Verify/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Verify Webhook Signature")]
     public async Task WebhooksVerify_Sample1()
     {
@@ -19,14 +22,14 @@ public class WebhooksVerifyTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<WebhookVerifyRequestBody>();
         body.Should().NotBeNull();
-        
+
         var request = new WebhookVerifyRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Status: " + objectResponse!.VerificationStatus);
     }
 }

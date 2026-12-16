@@ -10,10 +10,13 @@ public enum EPaymentCaptureStatus
 {
     /// <summary>The operation was canceled.</summary>
     CANCELLED = 0,
+
     /// <summary>The operation failed.</summary>
     FAILED = 1,
+
     /// <summary>The operation is pending.</summary>
     PENDING = 2,
+
     /// <summary>The operation completed successfully.</summary>
     COMPLETED = 3
 }

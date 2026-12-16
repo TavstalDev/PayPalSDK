@@ -178,5 +178,7 @@ public class LineItem
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(14, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

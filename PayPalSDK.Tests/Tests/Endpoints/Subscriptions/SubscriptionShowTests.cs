@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Subscriptions;
 
 public class SubscriptionShowTests : TestBase
 {
-    public SubscriptionShowTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Subscriptions/Show/sample1.json"]) { }
-    
+    public SubscriptionShowTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Subscriptions/Show/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Get active subscription details")]
     public async Task SubscriptionShow_Sample1()
     {
@@ -20,7 +23,7 @@ public class SubscriptionShowTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.Id);
         _testOutputHelper.WriteLine("Status: " + objectResponse.Status);
     }

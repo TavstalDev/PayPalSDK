@@ -41,7 +41,7 @@ public class RefreshToken
     [FluentSkippable]
     [JsonPropertyName("id_token")]
     public string? IdToken { get; set; }
-    
+
     /// <summary>
     /// Converts the current <see cref="RefreshToken"/> instance to an <see cref="AccessToken"/> instance.
     /// </summary>
@@ -63,5 +63,7 @@ public class RefreshToken
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

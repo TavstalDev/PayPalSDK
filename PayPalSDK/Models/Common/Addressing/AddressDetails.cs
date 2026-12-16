@@ -21,7 +21,7 @@ public class AddressDetails
     [JsonPropertyName("street_number")]
     [StringLength(100)]
     public string? StreetNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the street name.
     /// </summary>
@@ -33,7 +33,7 @@ public class AddressDetails
     [JsonPropertyName("street_name")]
     [StringLength(100)]
     public string? StreetName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the street type.
     /// </summary>
@@ -45,7 +45,7 @@ public class AddressDetails
     [JsonPropertyName("street_type")]
     [StringLength(100)]
     public string? StreetType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the delivery service.
     /// </summary>
@@ -57,7 +57,7 @@ public class AddressDetails
     [JsonPropertyName("delivery_service")]
     [StringLength(100)]
     public string? DeliveryService { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the building name.
     /// </summary>
@@ -69,7 +69,7 @@ public class AddressDetails
     [JsonPropertyName("building_name")]
     [StringLength(100)]
     public string? BuildingName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the sub-building or unit identifier.
     /// </summary>
@@ -86,5 +86,7 @@ public class AddressDetails
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

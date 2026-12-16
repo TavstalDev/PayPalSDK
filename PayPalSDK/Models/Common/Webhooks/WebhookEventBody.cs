@@ -88,7 +88,7 @@ public class WebhookEventBody
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets the creation time of the webhook event as a nullable DateTime object.
     /// </summary>
@@ -98,5 +98,7 @@ public class WebhookEventBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

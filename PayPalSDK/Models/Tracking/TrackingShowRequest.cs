@@ -14,7 +14,7 @@ public class TrackingShowRequest : HttpRequestBase<Tracker>
     /// </summary>
     /// <param name="id">The unique tracking identifier. Must be 100 characters or fewer.</param>
     /// <param name="accountId">The optional PayPal account ID associated with the tracker. Must be 13 characters if provided.</param>
-    public TrackingShowRequest([StringLength(100)] string id, [StringLength(13)] string? accountId = null) 
+    public TrackingShowRequest([StringLength(100)] string id, [StringLength(13)] string? accountId = null)
         : base(HttpMethod.Get, $"/v1/shipping/trackers/{id}")
     {
         if (accountId != null)

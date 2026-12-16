@@ -24,5 +24,7 @@ public class Person
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(1, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

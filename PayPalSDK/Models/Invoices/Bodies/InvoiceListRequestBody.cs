@@ -22,7 +22,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("recipient_email")]
     [StringLength(254)]
     public string? RecipientEmail { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the recipient's first name.
     /// </summary>
@@ -34,7 +34,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("recipient_first_name")]
     [StringLength(140)]
     public string? RecipientFirstName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the recipient's last name.
     /// </summary>
@@ -46,7 +46,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("recipient_last_name")]
     [StringLength(140)]
     public string? RecipientLastName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the recipient's business name.
     /// </summary>
@@ -58,7 +58,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("recipient_business_name")]
     [StringLength(300)]
     public string? RecipientBusinessName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice status filters.
     /// </summary>
@@ -69,7 +69,7 @@ public class InvoiceListRequestBody
     [FluentSkippable]
     [JsonPropertyName("status")]
     public List<string>? Status { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice reference identifier.
     /// </summary>
@@ -81,7 +81,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("reference")]
     [StringLength(120)]
     public string? Reference { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice memo.
     /// </summary>
@@ -93,7 +93,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("memo")]
     [StringLength(500)]
     public string? Memo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment date range filter.
     /// </summary>
@@ -103,8 +103,8 @@ public class InvoiceListRequestBody
     [FluentMember(7)]
     [FluentSkippable]
     [JsonPropertyName("payment_date_range")]
-    public DateRange?  PaymentDateRange { get; set; }
-    
+    public DateRange? PaymentDateRange { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether archived invoices should be included.
     /// </summary>
@@ -115,7 +115,7 @@ public class InvoiceListRequestBody
     [FluentSkippable]
     [JsonPropertyName("archived")]
     public bool? Archived { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of fields to include in the response.
     /// </summary>
@@ -126,7 +126,7 @@ public class InvoiceListRequestBody
     [FluentSkippable]
     [JsonPropertyName("fields")]
     public List<string>? Fields { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the invoice currency code.
     /// </summary>
@@ -138,7 +138,7 @@ public class InvoiceListRequestBody
     [JsonPropertyName("currency_code")]
     [StringLength(3)]
     public string? CurrencyCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total amount range filter.
     /// </summary>
@@ -148,8 +148,8 @@ public class InvoiceListRequestBody
     [FluentMember(11)]
     [FluentSkippable]
     [JsonPropertyName("total_amount_range")]
-    public MoneyRange?  TotalAmountRange { get; set; }
-    
+    public MoneyRange? TotalAmountRange { get; set; }
+
     /// <summary>
     /// Gets or sets the invoice date range filter.
     /// </summary>
@@ -159,8 +159,8 @@ public class InvoiceListRequestBody
     [FluentMember(12)]
     [FluentSkippable]
     [JsonPropertyName("invoice_date_range")]
-    public DateRange?  InvoiceDateRange { get; set; }
-    
+    public DateRange? InvoiceDateRange { get; set; }
+
     /// <summary>
     /// Gets or sets the due date range filter.
     /// </summary>
@@ -170,8 +170,8 @@ public class InvoiceListRequestBody
     [FluentMember(13)]
     [FluentSkippable]
     [JsonPropertyName("due_date_range")]
-    public DateRange?  DueDateRange { get; set; }
-    
+    public DateRange? DueDateRange { get; set; }
+
     /// <summary>
     /// Gets or sets the creation date range filter.
     /// </summary>
@@ -181,11 +181,13 @@ public class InvoiceListRequestBody
     [FluentMember(14)]
     [FluentSkippable]
     [JsonPropertyName("creation_date_range")]
-    public DateRange?  CreationDateRange { get; set; }
+    public DateRange? CreationDateRange { get; set; }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(15, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

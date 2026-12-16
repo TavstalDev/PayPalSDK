@@ -20,7 +20,7 @@ public class DisputeItem
     [JsonPropertyName("item_id")]
     [StringLength(255)]
     public string? ItemId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the name of the disputed item. This property can be null and has a maximum length of 2000 characters.
     /// </summary>
@@ -29,7 +29,7 @@ public class DisputeItem
     [JsonPropertyName("item_name")]
     [StringLength(2000)]
     public string? ItemName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the description of the disputed item. This property can be null and has a maximum length of 2000 characters.
     /// </summary>
@@ -38,7 +38,7 @@ public class DisputeItem
     [JsonPropertyName("item_description")]
     [StringLength(2000)]
     public string? ItemDescription { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the quantity of the disputed item. This property can be null and has a maximum length of 10 characters.
     /// </summary>
@@ -47,7 +47,7 @@ public class DisputeItem
     [JsonPropertyName("item_quantity")]
     [StringLength(10)]
     public string? ItemQuantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the partner transaction ID associated with the disputed item. This property can be null and has a maximum length of 255 characters.
     /// </summary>
@@ -56,7 +56,7 @@ public class DisputeItem
     [JsonPropertyName("partner_transaction_id")]
     [StringLength(255)]
     public string? PartnerTransactionId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the reason for the dispute. This property can be null.
     /// </summary>
@@ -65,7 +65,7 @@ public class DisputeItem
     [JsonPropertyName("reason")]
     [StringLength(255)]
     public EDisputeReason? Reason { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional notes related to the disputed item. This property can be null and has a maximum length of 2000 characters.
     /// </summary>
@@ -74,26 +74,28 @@ public class DisputeItem
     [JsonPropertyName("notes")]
     [StringLength(2000)]
     public string? Notes { get; set; }
-    
-     /// <summary>
-     /// Gets or sets the type of the disputed item. This property can be null.
-     /// </summary>
-     [FluentMember(7)]
-     [FluentSkippable]
-     [JsonPropertyName("item_type")]
-     public EDisputeItemType? ItemType { get; set; }
-     
-     /// <summary>
-     /// Gets or sets the amount disputed for the item. This property can be null and represents the monetary value of the dispute.
-     /// </summary>
-     [FluentMember(8)]
-     [FluentSkippable]
-     [JsonPropertyName("dispute_amount")]
-     public Money? DisputeAmount { get; set; }
+
+    /// <summary>
+    /// Gets or sets the type of the disputed item. This property can be null.
+    /// </summary>
+    [FluentMember(7)]
+    [FluentSkippable]
+    [JsonPropertyName("item_type")]
+    public EDisputeItemType? ItemType { get; set; }
+
+    /// <summary>
+    /// Gets or sets the amount disputed for the item. This property can be null and represents the monetary value of the dispute.
+    /// </summary>
+    [FluentMember(8)]
+    [FluentSkippable]
+    [JsonPropertyName("dispute_amount")]
+    public Money? DisputeAmount { get; set; }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(9, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

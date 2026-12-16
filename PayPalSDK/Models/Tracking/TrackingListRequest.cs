@@ -22,11 +22,13 @@ public class TrackingListRequest : HttpRequestBase<TrackerInformation>
     /// An optional PayPal account identifier to filter results by merchant.
     /// Maximum length is 13 characters.
     /// </param>
-    public TrackingListRequest(string transactionId, string? trackingNumber = null, [StringLength(13)] string? accountId = null) 
+    public TrackingListRequest(string transactionId, string? trackingNumber = null,
+        [StringLength(13)] string? accountId = null)
         : base(HttpMethod.Get, $"/v1/shipping/trackers")
     {
         // Build query parameters dynamically, only appending optional values when provided.
-        List<string> queryParams = [
+        List<string> queryParams =
+        [
             $"transaction_id={transactionId}"
         ];
         if (!string.IsNullOrEmpty(trackingNumber)) queryParams.Add($"tracking_number={trackingNumber}");

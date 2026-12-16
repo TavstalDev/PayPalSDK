@@ -16,7 +16,7 @@ public class ErrorDetail
     [FluentSkippable]
     [JsonPropertyName("field")]
     public string? Field { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the error issue code or identifier for this specific error.
     /// </summary>
@@ -24,7 +24,7 @@ public class ErrorDetail
     [FluentSkippable]
     [JsonPropertyName("issue")]
     public string? Issue { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a human-readable description of the error detail.
     /// </summary>
@@ -32,7 +32,7 @@ public class ErrorDetail
     [FluentSkippable]
     [JsonPropertyName("description")]
     public string? Description { get; set; }
-    
+
     /// <summary>
     /// Returns a formatted string representation of the error detail.
     /// </summary>
@@ -49,5 +49,7 @@ public class ErrorDetail
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

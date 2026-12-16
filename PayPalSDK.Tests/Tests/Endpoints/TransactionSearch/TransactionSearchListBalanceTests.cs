@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.TransactionSearch;
 
 public class TransactionSearchListBalanceTests : TestBase
 {
-    public TransactionSearchListBalanceTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/TransactionSearch/ListBalance/sample1.json"]) { }
-    
+    public TransactionSearchListBalanceTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/TransactionSearch/ListBalance/sample1.json"])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 200 - List Balance for currency code")]
     public async Task TransactionSearchListBalance_Sample1()
@@ -22,7 +25,7 @@ public class TransactionSearchListBalanceTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.AccountId);
     }
 }

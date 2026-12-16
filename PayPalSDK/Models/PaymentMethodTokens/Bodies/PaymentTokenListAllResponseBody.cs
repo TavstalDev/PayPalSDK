@@ -19,7 +19,7 @@ public class PaymentTokenListAllResponseBody
     [FluentSkippable]
     [JsonPropertyName("total_items")]
     public int TotalItems { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total number of pages available for the current query.
     /// </summary>
@@ -27,7 +27,7 @@ public class PaymentTokenListAllResponseBody
     [FluentSkippable]
     [JsonPropertyName("total_pages")]
     public int TotalPages { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the collection of payment tokens returned for the current page.
     /// </summary>
@@ -35,7 +35,7 @@ public class PaymentTokenListAllResponseBody
     [FluentSkippable]
     [JsonPropertyName("payment_tokens")]
     public List<PaymentToken>? PaymentTokens { get; set; }
-    
+
     /// <summary>
     /// Gets or sets HATEOAS links associated with the paginated response.
     /// </summary>
@@ -43,7 +43,7 @@ public class PaymentTokenListAllResponseBody
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets or sets customer information related to the returned payment tokens.
     /// </summary>
@@ -56,5 +56,7 @@ public class PaymentTokenListAllResponseBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

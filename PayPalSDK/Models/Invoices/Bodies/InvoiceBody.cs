@@ -140,5 +140,7 @@ public class InvoiceBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(15, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

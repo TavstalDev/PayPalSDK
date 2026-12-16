@@ -40,17 +40,17 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <None Include="README.md" Pack="true" PackagePath="\" />
+        <None Include="README.md" Pack="true" PackagePath="\"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="M31.FluentApi" Version="2.1.0" PrivateAssets="all" />
+        <PackageReference Include="M31.FluentApi" Version="2.1.0" PrivateAssets="all"/>
     </ItemGroup>
 
     <ItemGroup>
-      <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-        <_Parameter1>Tavstal.PayPalSDK.Tests</_Parameter1>
-      </AssemblyAttribute>
+        <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+            <_Parameter1>Tavstal.PayPalSDK.Tests</_Parameter1>
+        </AssemblyAttribute>
     </ItemGroup>
 
 </Project>

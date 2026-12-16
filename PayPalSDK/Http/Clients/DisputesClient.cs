@@ -14,7 +14,9 @@ public sealed class DisputesClient : ClientBase
     /// Initializes a new instance of the <see cref="DisputesClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public DisputesClient(IPayPalHttpClient client) : base(client) { }
+    public DisputesClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Retrieves detailed information for a specific dispute.
@@ -25,7 +27,8 @@ public sealed class DisputesClient : ClientBase
     /// A result containing <see cref="DisputeDetails"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<DisputeDetails, ErrorResponse>> GetAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<Result<DisputeDetails, ErrorResponse>> GetAsync(string id,
+        CancellationToken cancellationToken = default)
     {
         var request = new DisputeShowDetailsRequest(id);
         return await ExecuteAsync(request, cancellationToken);
@@ -49,11 +52,14 @@ public sealed class DisputesClient : ClientBase
     /// A result containing <see cref="DisputeListResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<DisputeListResponseBody, ErrorResponse>> ListAsync(string startTime, string? disputedTransactionId = null, int page = 1, int pageSize = 10,
+    public async Task<Result<DisputeListResponseBody, ErrorResponse>> ListAsync(string startTime,
+        string? disputedTransactionId = null, int page = 1, int pageSize = 10,
         string? nextPageToken = null, string? disputeState = null, string? createTimeBefore = null,
-        string? createTimeAfter = null, string? updateTimeBefore = null,  string? updateTimeAfter = null, CancellationToken cancellationToken = default)
+        string? createTimeAfter = null, string? updateTimeBefore = null, string? updateTimeAfter = null,
+        CancellationToken cancellationToken = default)
     {
-        var request = new DisputeListRequest(startTime, disputedTransactionId, page, pageSize, nextPageToken, disputeState, 
+        var request = new DisputeListRequest(startTime, disputedTransactionId, page, pageSize, nextPageToken,
+            disputeState,
             createTimeBefore, createTimeAfter, updateTimeBefore, updateTimeAfter);
         return await ExecuteAsync(request, cancellationToken);
     }
@@ -68,7 +74,8 @@ public sealed class DisputesClient : ClientBase
     /// A result containing <see cref="LinksResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<LinksResponseBody, ErrorResponse>> MakeOfferAsync(string id, DisputeMakeOfferRequestBody body,
+    public async Task<Result<LinksResponseBody, ErrorResponse>> MakeOfferAsync(string id,
+        DisputeMakeOfferRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new DisputeMakeOfferRequest(id, body);
@@ -85,7 +92,8 @@ public sealed class DisputesClient : ClientBase
     /// A result containing <see cref="LinksResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<LinksResponseBody, ErrorResponse>> AcceptClaimAsync(string id, DisputeAcceptClaimRequestBody body,
+    public async Task<Result<LinksResponseBody, ErrorResponse>> AcceptClaimAsync(string id,
+        DisputeAcceptClaimRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new DisputeAcceptClaimRequest(id, body);

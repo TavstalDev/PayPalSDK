@@ -11,7 +11,7 @@ public abstract class ClientBase : IClient
     /// The underlying PayPal HTTP client used to send API requests.
     /// </summary>
     protected readonly IPayPalHttpClient _client;
-    
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ClientBase"/> class.
     /// </summary>
@@ -32,12 +32,13 @@ public abstract class ClientBase : IClient
     /// of type <typeparamref name="T"/> or an <see cref="ErrorResponse"/>.
     /// </returns>
     /// <exception cref="OperationCanceledException">Thrown when the operation is canceled.</exception>
-    public async Task<Result<T, ErrorResponse>> ExecuteAsync<T>(HttpRequestBase<T> requestBase, CancellationToken cancellationToken = default) where T : class
+    public async Task<Result<T, ErrorResponse>> ExecuteAsync<T>(HttpRequestBase<T> requestBase,
+        CancellationToken cancellationToken = default) where T : class
     {
         var response = await _client.SendAsync(requestBase, cancellationToken);
         if (!response.IsSuccessStatusCode)
             return await HandleErrorAsync<T>(requestBase, response, cancellationToken);
-        
+
         try
         {
             var responseBody = await requestBase.GetResponseBodyAsync(response, cancellationToken);
@@ -63,7 +64,7 @@ public abstract class ClientBase : IClient
             });
         }
     }
-    
+
     /// <summary>
     /// Sends a request where success is represented as a boolean value rather than a response body.
     /// </summary>
@@ -74,7 +75,8 @@ public abstract class ClientBase : IClient
     /// or an <see cref="ErrorResponse"/> when the request fails.
     /// </returns>
     /// <exception cref="OperationCanceledException">Thrown when the operation is canceled.</exception>
-    public async Task<Result<bool, ErrorResponse>> ExecuteAsync(HttpRequestBase requestBase, CancellationToken cancellationToken = default)
+    public async Task<Result<bool, ErrorResponse>> ExecuteAsync(HttpRequestBase requestBase,
+        CancellationToken cancellationToken = default)
     {
         var response = await _client.SendAsync(requestBase, cancellationToken);
         if (!response.IsSuccessStatusCode)
@@ -92,7 +94,8 @@ public abstract class ClientBase : IClient
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A <see cref="Result{TSuccess,TFailure}"/> containing the parsed <see cref="ErrorResponse"/>.</returns>
     /// <exception cref="OperationCanceledException">Thrown when the operation is canceled.</exception>
-    private async Task<Result<T, ErrorResponse>> HandleErrorAsync<T>(HttpRequestBase requestBase, HttpResponseMessage response, CancellationToken cancellationToken)
+    private async Task<Result<T, ErrorResponse>> HandleErrorAsync<T>(HttpRequestBase requestBase,
+        HttpResponseMessage response, CancellationToken cancellationToken)
     {
         try
         {
@@ -101,7 +104,8 @@ public abstract class ClientBase : IClient
                 return Result<T, ErrorResponse>.Failure(new ErrorResponse
                 {
                     Name = "Serialization error.",
-                    Message = "Failed to parse PayPal error response, the request probably did not reach PayPal's server."
+                    Message =
+                        "Failed to parse PayPal error response, the request probably did not reach PayPal's server."
                 });
 
             return Result<T, ErrorResponse>.Failure(errorResponse);

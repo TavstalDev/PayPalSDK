@@ -17,7 +17,7 @@ public class EligiblePreference
     [FluentSkippable]
     [JsonPropertyName("payment_flow")]
     public EPaymentFlow? PaymentFlow { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether account details should be included.
     /// </summary>
@@ -25,7 +25,7 @@ public class EligiblePreference
     [FluentSkippable]
     [JsonPropertyName("include_account_details")]
     public bool IncludeAccountDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether vault tokens should be included.
     /// </summary>
@@ -33,7 +33,7 @@ public class EligiblePreference
     [FluentSkippable]
     [JsonPropertyName("include_vault_tokens")]
     public bool IncludeVaultTokens { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment source constraint applied to eligibility.
     /// </summary>
@@ -46,5 +46,7 @@ public class EligiblePreference
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

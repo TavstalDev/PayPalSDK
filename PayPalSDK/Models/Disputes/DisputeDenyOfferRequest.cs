@@ -23,7 +23,7 @@ public class DisputeDenyOfferRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing the details required to deny the dispute offer.
     /// </param>
     public DisputeDenyOfferRequest([StringLength(255)] string id, DisputeDenyOfferRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/deny-offer")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/deny-offer")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeDenyOfferRequestBody);

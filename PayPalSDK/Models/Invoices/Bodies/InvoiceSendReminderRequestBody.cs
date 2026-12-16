@@ -43,7 +43,7 @@ public class InvoiceSendReminderRequestBody
     [FluentSkippable]
     [JsonPropertyName("send_to_recipient")]
     public bool SendToRecipient { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a list of additional recipients to receive the reminder.
     /// </summary>
@@ -56,5 +56,7 @@ public class InvoiceSendReminderRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

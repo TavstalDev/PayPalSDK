@@ -19,7 +19,7 @@ public class PaymentLineItemVariantDimensionOption
     [StringLength(200)]
     [Required]
     public string? Label { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the unit amount associated with this variant option.
     /// </summary>
@@ -32,5 +32,7 @@ public class PaymentLineItemVariantDimensionOption
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

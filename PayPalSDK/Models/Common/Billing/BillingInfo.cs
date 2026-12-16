@@ -54,7 +54,7 @@ public class BillingInfo
     [FluentSkippable]
     [JsonPropertyName("last_payment")]
     public LastPayment? LastPayment { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the time for the next billing cycle.
     /// </summary>
@@ -87,12 +87,12 @@ public class BillingInfo
     [FluentSkippable]
     [JsonPropertyName("last_failed_payment")]
     public FailedPayment? LastFailedPayment { get; set; }
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="NextBillingTime"/>, if valid.
     /// </summary>
     public DateTime? NextBillingTimeAsDateTime => DateTimeHelper.FromISO8601(NextBillingTime);
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="FinalPaymentTime"/>, if valid.
     /// </summary>
@@ -102,5 +102,7 @@ public class BillingInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(7, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

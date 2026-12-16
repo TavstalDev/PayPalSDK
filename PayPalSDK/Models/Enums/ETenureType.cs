@@ -10,6 +10,7 @@ public enum ETenureType
 {
     /// <summary>Regular tenure type.</summary>
     REGULAR = 0,
+
     /// <summary>Trial tenure type.</summary>
     TRIAL = 1
 }

@@ -10,6 +10,7 @@ public enum EPaymentMethodPreference
 {
     /// <summary>No restriction on payment method.</summary>
     UNRESTRICTED = 0,
+
     /// <summary>Immediate payment is required.</summary>
     IMMEDIATE_PAYMENT_REQUIRED = 1
 }

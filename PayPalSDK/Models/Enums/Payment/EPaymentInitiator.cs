@@ -10,6 +10,7 @@ public enum EPaymentInitiator
 {
     /// <summary>Payment initiated by the customer.</summary>
     CUSTOMER = 0,
+
     /// <summary>Payment initiated by the merchant.</summary>
     MERCHANT = 1
 }

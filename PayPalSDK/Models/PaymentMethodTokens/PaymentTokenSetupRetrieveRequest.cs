@@ -17,8 +17,10 @@ public class PaymentTokenSetupRetrieveRequest : HttpRequestBase<PaymentTokenSetu
     /// The unique setup token identifier to retrieve.
     /// Must not exceed 36 characters.
     /// </param>
-    public PaymentTokenSetupRetrieveRequest([StringLength(36)] string id) 
-        : base(HttpMethod.Get, $"/v3/vault/setup-tokens/{id}") { }
+    public PaymentTokenSetupRetrieveRequest([StringLength(36)] string id)
+        : base(HttpMethod.Get, $"/v3/vault/setup-tokens/{id}")
+    {
+    }
 
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
@@ -30,5 +32,4 @@ public class PaymentTokenSetupRetrieveRequest : HttpRequestBase<PaymentTokenSetu
         Headers.Add("PayPal-Partner-Attribution-Id", paypalPartnerAttributionId);
         return this;
     }
-    
 }

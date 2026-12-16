@@ -16,7 +16,7 @@ public class InvoiceSearchBody
     [FluentSkippable]
     [JsonPropertyName("total_items")]
     public int TotalItems { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total number of pages available for the search results.
     /// </summary>
@@ -24,7 +24,7 @@ public class InvoiceSearchBody
     [FluentSkippable]
     [JsonPropertyName("total_pages")]
     public int TotalPages { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of invoices returned for this page of the search result.
     /// </summary>
@@ -37,5 +37,7 @@ public class InvoiceSearchBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -10,6 +10,7 @@ public enum ERefundType
 {
     /// <summary>PayPal payment method.</summary>
     PAYPAL = 0,
+
     /// <summary>External refund or transaction.</summary>
     EXTERNAL = 1
 }

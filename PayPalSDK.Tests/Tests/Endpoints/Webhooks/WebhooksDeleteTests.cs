@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Webhooks;
 
 public class WebhooksDeleteTests : TestBase
 {
-    public WebhooksDeleteTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Webhooks/Delete/sample1.json"]) { }
-    
+    public WebhooksDeleteTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Webhooks/Delete/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Delete Webhook")]
     public async Task WebhooksDelete_Sample1()
     {
@@ -18,7 +21,7 @@ public class WebhooksDeleteTests : TestBase
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        
+
         _testOutputHelper.WriteLine("Webhooks deleted.");
     }
 }

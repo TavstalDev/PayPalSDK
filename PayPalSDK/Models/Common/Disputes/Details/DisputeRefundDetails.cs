@@ -17,7 +17,7 @@ public class DisputeRefundDetails
     [FluentSkippable]
     [JsonPropertyName("transactions")]
     public List<DisputeRefundTransaction>? Transactions { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the allowed refund amount for the dispute, if applicable.
     /// </summary>
@@ -30,5 +30,7 @@ public class DisputeRefundDetails
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

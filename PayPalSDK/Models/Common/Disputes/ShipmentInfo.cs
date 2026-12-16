@@ -17,7 +17,7 @@ public class ShipmentInfo
     [JsonPropertyName("shipment_label")]
     [Required]
     public NameObj? ShipmentLabel { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tracking information for the shipment, including carrier and tracking number.
     /// </summary>
@@ -30,5 +30,7 @@ public class ShipmentInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

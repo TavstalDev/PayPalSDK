@@ -19,7 +19,7 @@ public class Balance
     [FluentSkippable]
     [JsonPropertyName("primary")]
     public bool Primary { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the three-letter ISO 4217 currency code for this balance
     /// (for example, <c>USD</c> or <c>EUR</c>).
@@ -29,7 +29,7 @@ public class Balance
     [JsonPropertyName("currency")]
     [StringLength(3)]
     public string? Currency { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total balance amount in the specified <see cref="Currency"/>.
     /// </summary>
@@ -37,7 +37,7 @@ public class Balance
     [FluentSkippable]
     [JsonPropertyName("total_balance")]
     public Money? TotalBalance { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the portion of the balance currently available for use.
     /// </summary>
@@ -45,7 +45,7 @@ public class Balance
     [FluentSkippable]
     [JsonPropertyName("available_balance")]
     public Money? AvailableBalance { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the portion of the balance currently withheld or on hold.
     /// </summary>
@@ -58,5 +58,7 @@ public class Balance
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

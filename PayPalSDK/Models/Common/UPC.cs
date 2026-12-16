@@ -21,7 +21,7 @@ public class UPC
     [JsonPropertyName("type")]
     [Required]
     public EUpcType Type { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the code of the UPC.
     /// </summary>
@@ -38,5 +38,7 @@ public class UPC
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

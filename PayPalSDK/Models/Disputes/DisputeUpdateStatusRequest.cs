@@ -26,7 +26,7 @@ public class DisputeUpdateStatusRequest : HttpRequestBase<LinksResponseBody>
     /// evidence for the dispute.
     /// </param>
     public DisputeUpdateStatusRequest([StringLength(255)] string id, DisputeUpdateStatusRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/require-evidence")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/require-evidence")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeUpdateStatusRequestBody);

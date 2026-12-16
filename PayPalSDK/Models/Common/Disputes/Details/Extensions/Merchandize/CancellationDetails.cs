@@ -20,7 +20,7 @@ public class CancellationDetails
     [JsonPropertyName("cancellation_number")]
     [StringLength(127)]
     public string? CancellationNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether the cancellation has been completed in the dispute.
     /// </summary>
@@ -28,7 +28,7 @@ public class CancellationDetails
     [FluentSkippable]
     [JsonPropertyName("canceled")]
     public bool Cancelled { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the cancellation mode associated with the cancellation in the dispute.
     /// </summary>
@@ -36,7 +36,7 @@ public class CancellationDetails
     [FluentSkippable]
     [JsonPropertyName("cancellation_mode")]
     public EDisputeCancellationMode? CancellationMode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the cancellation date associated with the cancellation in the dispute, in ISO 8601 format.
     /// </summary>
@@ -44,9 +44,10 @@ public class CancellationDetails
     [FluentSkippable]
     [JsonPropertyName("cancellation_date")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CancellationDate { get; set; }
-    
+
     /// <summary>
     /// Gets the cancellation date as a <see cref="DateTime"/> object, if valid.
     /// </summary>
@@ -56,5 +57,7 @@ public class CancellationDetails
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

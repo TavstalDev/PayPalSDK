@@ -7,16 +7,19 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Subscriptions;
 
 public class SubscriptionListTests : TestBase
 {
-    public SubscriptionListTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Subscriptions/List/sample1.json"]) { }
-    
+    public SubscriptionListTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Subscriptions/List/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Get the list of all subscriptions FSS")]
     public async Task SubscriptionList_Sample1()
     {
         var resource = _resources[0];
         var client = FakeHttpHelpers.CreateClient(resource.Responder);
-        
+
         var request = new SubscriptionListRequest(customerIds: ["kmHnwzGFRA"]);
-        
+
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);

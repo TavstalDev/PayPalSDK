@@ -10,6 +10,7 @@ public enum ECodeSnippetFramework
 {
     /// <summary>HTML framework.</summary>
     HTML = 0,
+
     /// <summary>React framework.</summary>
     REACT = 1
 }

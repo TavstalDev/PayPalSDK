@@ -22,7 +22,7 @@ public class DisputePartiallyUpdateRequest : HttpRequestBase
     /// A list of patch operations describing the partial updates to apply to the dispute.
     /// </param>
     public DisputePartiallyUpdateRequest([StringLength(255)] string id, List<UpdateOperation> body)
-        : base(HttpMethod.Patch,  $"/v1/customer/disputes/{id}")
+        : base(HttpMethod.Patch, $"/v1/customer/disputes/{id}")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.ListUpdateOperation);

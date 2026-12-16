@@ -14,7 +14,9 @@ public sealed class PaymentsClient : ClientBase
     /// Initializes a new instance of the <see cref="PaymentsClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public PaymentsClient(IPayPalHttpClient client) : base(client) { }
+    public PaymentsClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Captures payment for an authorization.
@@ -26,7 +28,8 @@ public sealed class PaymentsClient : ClientBase
     /// A result containing <see cref="CapturedPaymentBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<CapturedPaymentBody, ErrorResponse>> CaptureAsync(string id, PaymentCaptureRequestBody body,
+    public async Task<Result<CapturedPaymentBody, ErrorResponse>> CaptureAsync(string id,
+        PaymentCaptureRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new PaymentCaptureRequest(id, body);
@@ -65,7 +68,7 @@ public sealed class PaymentsClient : ClientBase
         var request = new PaymentGetAuthorizedDetailsRequest(id);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Retrieves details of a captured payment.
     /// </summary>
@@ -124,7 +127,8 @@ public sealed class PaymentsClient : ClientBase
     /// A result containing <see cref="AuthorizedPaymentBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<AuthorizedPaymentBody, ErrorResponse>> ReauthorizeAsync(string id, PaymentReauthorizeRequestBody body,
+    public async Task<Result<AuthorizedPaymentBody, ErrorResponse>> ReauthorizeAsync(string id,
+        PaymentReauthorizeRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new PaymentReauthorizeRequest(id, body);

@@ -19,7 +19,7 @@ public class PaymentResourceReplaceRequestBody
     [JsonPropertyName("integration_mode")]
     [Required]
     public EPaymentResourceIntegration IntegrationMode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment resource type.
     /// </summary>
@@ -27,7 +27,7 @@ public class PaymentResourceReplaceRequestBody
     [JsonPropertyName("type")]
     [Required]
     public EPaymentResourceType Type { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether the payment resource can be reused.
     /// </summary>
@@ -37,7 +37,7 @@ public class PaymentResourceReplaceRequestBody
     [StringLength(20)]
     [RegularExpression("^[A-Z0-9_]+$")]
     public string? Reusable { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the URL to which the payer is redirected after payment processing.
     /// </summary>
@@ -47,7 +47,7 @@ public class PaymentResourceReplaceRequestBody
     [StringLength(1024)]
     [RegularExpression("^.*$")]
     public string? ReturnUrl { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the collection of line items that define the replacement payment resource.
     /// </summary>
@@ -60,5 +60,7 @@ public class PaymentResourceReplaceRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

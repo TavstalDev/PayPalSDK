@@ -21,7 +21,7 @@ public class InvoiceRecordRefundRequestBody
     [StringLength(10)]
     [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$")]
     public string? RefundDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the refund amount.
     /// </summary>
@@ -29,7 +29,7 @@ public class InvoiceRecordRefundRequestBody
     [FluentSkippable]
     [JsonPropertyName("amount")]
     public Money? Amount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment method used for the refund.
     /// </summary>
@@ -42,5 +42,7 @@ public class InvoiceRecordRefundRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

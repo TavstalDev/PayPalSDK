@@ -18,7 +18,7 @@ public class PaymentFindEligibleMethodsRequestBody
     [FluentSkippable]
     [JsonPropertyName("customer")]
     public EligibleCustomer? Customer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the purchase units associated with the eligibility request.
     /// </summary>
@@ -26,7 +26,7 @@ public class PaymentFindEligibleMethodsRequestBody
     [FluentSkippable]
     [JsonPropertyName("purchase_units")]
     public List<PurchaseUnit>? PurchaseUnits { get; set; }
-    
+
     /// <summary>
     /// Gets or sets optional eligibility preferences used to influence the result.
     /// </summary>
@@ -39,5 +39,7 @@ public class PaymentFindEligibleMethodsRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -12,22 +12,27 @@ public enum EOrderStatus
     /// The resource has been created.
     /// </summary>
     CREATED = 0,
+
     /// <summary>
     /// The order has been saved.
     /// </summary>
     SAVED = 1,
+
     /// <summary>
     /// The resource has been approved.
     /// </summary>
     APPROVED = 2,
+
     /// <summary>
     /// The authorization was voided.
     /// </summary>
     VOIDED = 3,
+
     /// <summary>
     /// The operation completed successfully.
     /// </summary>
     COMPLETED = 4,
+
     /// <summary>
     /// Payer action is required to proceed.
     /// </summary>

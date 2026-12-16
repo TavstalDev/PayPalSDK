@@ -18,7 +18,7 @@ public class PaymentGetRefundDetailsRequest : HttpRequestBase<RefundPaymentBody>
     {
         // No additional content is needed for a GET request
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

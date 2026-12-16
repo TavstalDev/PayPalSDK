@@ -20,7 +20,7 @@ public class PaymentResourceListRequest : HttpRequestBase<PaymentResourceListRes
     /// <param name="totalRequired">
     /// A value indicating whether the total item count should be included in the response.
     /// </param>
-    public PaymentResourceListRequest(int pageSize = 10, string? pageToken = null, bool totalRequired = false) 
+    public PaymentResourceListRequest(int pageSize = 10, string? pageToken = null, bool totalRequired = false)
         : base(HttpMethod.Get, $"/v1/checkout/payment-resources")
     {
         // Build query parameters dynamically based on the provided pagination and count options.
@@ -28,10 +28,10 @@ public class PaymentResourceListRequest : HttpRequestBase<PaymentResourceListRes
         if (pageSize != 10 && pageSize > 0) queryParams.Add($"page_size={pageSize}");
         if (!string.IsNullOrEmpty(pageToken)) queryParams.Add($"page_token={pageToken}");
         if (totalRequired) queryParams.Add($"total_required={totalRequired}");
-        
+
         if (queryParams.Count == 0)
             return;
-        
+
         // Append the generated query string to the relative request URI.
         var queryString = string.Join("&", queryParams);
         RequestUri = new Uri(RequestUri + "?" + queryString, UriKind.Relative);

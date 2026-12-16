@@ -9,7 +9,8 @@ public class MockHttpMessageHandler : HttpMessageHandler
         _sendAsync = sendAsync;
     }
 
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+        CancellationToken cancellationToken)
     {
         return _sendAsync(request, cancellationToken);
     }

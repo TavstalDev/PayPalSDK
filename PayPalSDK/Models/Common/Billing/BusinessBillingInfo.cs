@@ -71,7 +71,8 @@ public class BusinessBillingInfo
     [FluentSkippable]
     [JsonPropertyName("email_address")]
     [StringLength(254)]
-    [RegularExpression("^(?!\\.)(?:[A-Za-z0-9!#$&'*\\/=?^`{|}~_%+-]|\\.(?!\\.)){1,64}(?<!\\.)@(?:[A-Za-z0-9-]|\\.(?!\\.))+\\.[a-zA-Z]{2,}$")]
+    [RegularExpression(
+        "^(?!\\.)(?:[A-Za-z0-9!#$&'*\\/=?^`{|}~_%+-]|\\.(?!\\.)){1,64}(?<!\\.)@(?:[A-Za-z0-9-]|\\.(?!\\.))+\\.[a-zA-Z]{2,}$")]
     public string? EmailAddress { get; set; }
 
     /// <summary>
@@ -91,5 +92,7 @@ public class BusinessBillingInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(7, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

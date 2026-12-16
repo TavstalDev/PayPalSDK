@@ -13,7 +13,9 @@ public sealed class PaymentResourcesClient : ClientBase
     /// Initializes a new instance of the <see cref="PaymentResourcesClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public PaymentResourcesClient(IPayPalHttpClient client) : base(client) { }
+    public PaymentResourcesClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a new payment resource.
@@ -40,7 +42,8 @@ public sealed class PaymentResourcesClient : ClientBase
     /// A result containing the requested <see cref="PaymentResourceBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<PaymentResourceBody, ErrorResponse>> GetAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<Result<PaymentResourceBody, ErrorResponse>> GetAsync(string id,
+        CancellationToken cancellationToken = default)
     {
         var request = new PaymentResourceRetrieveRequest(id);
         return await ExecuteAsync(request, cancellationToken);
@@ -57,7 +60,8 @@ public sealed class PaymentResourcesClient : ClientBase
     /// A result containing <see cref="PaymentResourceListResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<PaymentResourceListResponseBody, ErrorResponse>> ListAsync(int pageSize = 10, string? pageToken = null, bool totalRequired = false, 
+    public async Task<Result<PaymentResourceListResponseBody, ErrorResponse>> ListAsync(int pageSize = 10,
+        string? pageToken = null, bool totalRequired = false,
         CancellationToken cancellationToken = default)
     {
         var request = new PaymentResourceListRequest(pageSize, pageToken);

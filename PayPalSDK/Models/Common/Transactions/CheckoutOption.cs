@@ -20,7 +20,7 @@ public class CheckoutOption
     [JsonPropertyName("checkout_option_name")]
     [StringLength(200)]
     public string? CheckoutOptionName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the checkout option value corresponding to
     /// <see cref="CheckoutOptionName"/>.
@@ -35,5 +35,7 @@ public class CheckoutOption
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

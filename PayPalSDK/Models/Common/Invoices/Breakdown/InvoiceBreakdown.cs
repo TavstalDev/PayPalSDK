@@ -33,7 +33,7 @@ public class InvoiceBreakdown
     [FluentSkippable]
     [JsonPropertyName("discount")]
     public InvoiceBreakdownDiscount? Discount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total tax amount applied to the invoice.
     /// </summary>
@@ -73,5 +73,7 @@ public class InvoiceBreakdown
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -10,6 +10,7 @@ public enum ESetupFeeFailureAction
 {
     /// <summary>Continue with the current action.</summary>
     CONTINUE = 0,
+
     /// <summary>Cancel value.</summary>
     CANCEL = 1
 }

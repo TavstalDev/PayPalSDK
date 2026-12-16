@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Subscriptions.Plan;
 
 public class SubscriptionPlanCreateTests : TestBase
 {
-    public SubscriptionPlanCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Subscriptions/Plan/Create/sample1.json"]) { }
-    
+    public SubscriptionPlanCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Subscriptions/Plan/Create/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 201 - Create Flat Plan")]
     public async Task SubscriptionPlanCreate_Sample1()
     {
@@ -19,14 +22,14 @@ public class SubscriptionPlanCreateTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<SubscriptionPlanCreateRequestBody>();
         body.Should().NotBeNull();
-        
+
         var request = new SubscriptionPlanCreateRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.Created);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.Id);
         _testOutputHelper.WriteLine("Status: " + objectResponse.Status);
     }

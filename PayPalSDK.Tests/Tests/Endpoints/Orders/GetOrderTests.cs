@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Orders;
 
 public class GetOrderTests : TestBase
 {
-    public GetOrderTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Orders/Get/sample1.json", "Resources/Orders/Get/sample2.json"]) { }
-    
+    public GetOrderTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Orders/Get/sample1.json", "Resources/Orders/Get/sample2.json"])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 200 - Get Order - Show Order Details After Customer Approval")]
     public async Task GetOrder_Sample1()
@@ -21,7 +24,7 @@ public class GetOrderTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var orderResponse = await request.GetResponseBodyAsync(response);
         orderResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Order ID: " + orderResponse!.Id);
         _testOutputHelper.WriteLine("Order Status: " + orderResponse.Status);
         orderResponse.Links.Should().NotBeNull();
@@ -41,7 +44,7 @@ public class GetOrderTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
         var orderResponse = await request.GetErrorResponseAsync(response);
         orderResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + orderResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + orderResponse.Message);
     }

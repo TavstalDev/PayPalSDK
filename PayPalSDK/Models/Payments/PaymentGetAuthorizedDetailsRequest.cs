@@ -20,7 +20,7 @@ public class PaymentGetAuthorizedDetailsRequest : HttpRequestBase<AuthorizedPaym
     {
         // No additional initialization required
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

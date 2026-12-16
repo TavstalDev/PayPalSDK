@@ -10,6 +10,7 @@ public enum EDisbursementMode
 {
     /// <summary>Instant disbursement.</summary>
     INSTANT = 0,
+
     /// <summary>Delayed disbursement.</summary>
     DELAYED = 1
 }

@@ -19,7 +19,7 @@ public class CurrencyExchangeQuoteItem
     [JsonPropertyName("base_amount")]
     [StringLength(32)]
     public string? BaseAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the foreign exchange identifier associated with this quote item.
     /// </summary>
@@ -28,7 +28,7 @@ public class CurrencyExchangeQuoteItem
     [JsonPropertyName("fx_id")]
     [StringLength(4000)]
     public string? FxId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the 3-letter ISO currency code for the base currency.
     /// </summary>
@@ -37,7 +37,7 @@ public class CurrencyExchangeQuoteItem
     [JsonPropertyName("base_currency")]
     [StringLength(3)]
     public string? BaseCurrency { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the 3-letter ISO currency code for the quote currency.
     /// </summary>
@@ -46,7 +46,7 @@ public class CurrencyExchangeQuoteItem
     [JsonPropertyName("quote_currency")]
     [StringLength(3)]
     public string? QuoteCurrency { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the markup percentage applied to the exchange rate.
     /// </summary>
@@ -60,5 +60,7 @@ public class CurrencyExchangeQuoteItem
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

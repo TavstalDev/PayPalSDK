@@ -18,7 +18,7 @@ public class ServiceDetails
     [JsonPropertyName("description")]
     [StringLength(2000)]
     public string? Description { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the date when the service was started in the PayPal transaction, in ISO 8601 format.
     /// </summary>
@@ -27,7 +27,7 @@ public class ServiceDetails
     [JsonPropertyName("service_started")]
     [StringLength(255)]
     public string? ServiceStarted { get; set; }
-    
+
     /// <summary>
     /// Gets or sets any notes related to the service dispute in the PayPal transaction.
     /// </summary>
@@ -36,7 +36,7 @@ public class ServiceDetails
     [JsonPropertyName("note")]
     [StringLength(2000)]
     public string? Note { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the sub-reasons associated with the service dispute in the PayPal transaction.
     /// </summary>
@@ -44,7 +44,7 @@ public class ServiceDetails
     [FluentSkippable]
     [JsonPropertyName("sub_reasons")]
     public List<string>? SubReasons { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the purchase URL related to the service dispute in the PayPal transaction.
     /// </summary>
@@ -57,5 +57,7 @@ public class ServiceDetails
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

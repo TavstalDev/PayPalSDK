@@ -141,5 +141,7 @@ public class Item
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(11, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

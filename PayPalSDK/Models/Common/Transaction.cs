@@ -64,9 +64,10 @@ public class Transaction
     [Required]
     [JsonPropertyName("time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? Time { get; set; }
-    
+
     /// <summary>
     /// Gets the timestamp of the transaction as a nullable DateTime object.
     /// </summary>
@@ -76,5 +77,7 @@ public class Transaction
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

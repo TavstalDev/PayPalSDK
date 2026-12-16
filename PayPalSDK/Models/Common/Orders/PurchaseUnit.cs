@@ -137,7 +137,7 @@ public class PurchaseUnit
     [FluentSkippable]
     [JsonPropertyName("supplementary_data")]
     public SupplementaryData? SupplementaryData { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payments information for the purchase unit.
     /// </summary>
@@ -153,5 +153,7 @@ public class PurchaseUnit
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(12, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

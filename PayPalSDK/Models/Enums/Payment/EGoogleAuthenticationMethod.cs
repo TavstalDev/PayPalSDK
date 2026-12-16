@@ -10,6 +10,7 @@ public enum EGoogleAuthenticationMethod
 {
     /// <summary>Card-on-file authentication.</summary>
     PAN_ONLY = 0,
+
     /// <summary>3D Secure cryptogram authentication.</summary>
     CRYPTOGRAM_3DS = 1
 }

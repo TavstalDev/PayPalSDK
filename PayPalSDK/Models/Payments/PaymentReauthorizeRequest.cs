@@ -25,7 +25,7 @@ public class PaymentReauthorizeRequest : HttpRequestBase<AuthorizedPaymentBody>
         // Sets the content of the HTTP request using the provided body and JSON serialization options.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.PaymentReauthorizeRequestBody);
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

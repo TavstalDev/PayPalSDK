@@ -10,6 +10,7 @@ public enum EDisputeParty
 {
     /// <summary>The seller party.</summary>
     SELLER = 0,
+
     /// <summary>The buyer party.</summary>
     BUYER = 1
 }

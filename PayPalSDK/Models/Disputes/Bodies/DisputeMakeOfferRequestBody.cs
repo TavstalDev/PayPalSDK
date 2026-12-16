@@ -21,7 +21,7 @@ public class DisputeMakeOfferRequestBody
     [StringLength(2000)]
     [Required]
     public string? Note { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the merchant invoice identifier associated with the disputed transaction.
     /// </summary>
@@ -30,7 +30,7 @@ public class DisputeMakeOfferRequestBody
     [JsonPropertyName("invoice_id")]
     [StringLength(127)]
     public string? InvoiceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the monetary amount being offered to resolve the dispute.
     /// </summary>
@@ -38,7 +38,7 @@ public class DisputeMakeOfferRequestBody
     [FluentSkippable]
     [JsonPropertyName("offer_amount")]
     public Money? OfferAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the return shipping address for returning disputed items, when applicable.
     /// </summary>
@@ -46,7 +46,7 @@ public class DisputeMakeOfferRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipping_address")]
     public Address? ReturnShippingAddress { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional return shipping information, such as carrier or tracking details.
     /// </summary>
@@ -54,7 +54,7 @@ public class DisputeMakeOfferRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipping_address_info")]
     public ReturnShippingInfo? ReturnShippingAddressInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the offer type identifier defined by the disputes API.
     /// </summary>
@@ -67,5 +67,7 @@ public class DisputeMakeOfferRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

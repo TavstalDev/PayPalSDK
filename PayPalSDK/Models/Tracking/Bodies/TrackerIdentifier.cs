@@ -17,7 +17,7 @@ public class TrackerIdentifier
     [FluentSkippable]
     [JsonPropertyName("transaction_id")]
     public string? TransactionId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipment tracking number provided by the carrier.
     /// </summary>
@@ -25,7 +25,7 @@ public class TrackerIdentifier
     [FluentSkippable]
     [JsonPropertyName("tracking_number")]
     public string? TrackingNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the URL where tracking details can be viewed.
     /// </summary>
@@ -38,5 +38,7 @@ public class TrackerIdentifier
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

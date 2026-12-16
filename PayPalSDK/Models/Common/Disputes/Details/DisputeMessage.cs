@@ -19,7 +19,7 @@ public class DisputeMessage
     [JsonPropertyName("posted_by")]
     [StringLength(255)]
     public string? PostedBy { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the textual content of the message.
     /// </summary>
@@ -28,7 +28,7 @@ public class DisputeMessage
     [JsonPropertyName("content")]
     [StringLength(255)]
     public string? Content { get; set; }
-    
+
     /// <summary>
     /// Gets or sets documents attached to the message.
     /// </summary>
@@ -36,7 +36,7 @@ public class DisputeMessage
     [FluentSkippable]
     [JsonPropertyName("documents")]
     public List<EvidenceDocument>? Documents { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the timestamp when the message was posted, in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -44,9 +44,10 @@ public class DisputeMessage
     [FluentSkippable]
     [JsonPropertyName("time_posted")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? TimePosted { get; set; }
-    
+
     /// <summary>
     /// Gets the <see cref="TimePosted"/> value parsed as a <see cref="DateTime"/>, if valid.
     /// </summary>
@@ -56,5 +57,7 @@ public class DisputeMessage
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

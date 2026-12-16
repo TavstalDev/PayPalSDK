@@ -18,7 +18,7 @@ public class PaymentShippingItem
     [JsonPropertyName("type")]
     [Required]
     public EShippingCostType Type { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipping value.
     /// </summary>
@@ -32,5 +32,7 @@ public class PaymentShippingItem
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

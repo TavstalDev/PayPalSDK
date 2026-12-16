@@ -94,7 +94,7 @@ public class WebhookVerifyRequestBody
     [Required]
     [JsonPropertyName("webhook_event")]
     public WebhookEvent? WebhookEvent { get; set; }
-    
+
     /// <summary>
     /// Gets the transmission time as a DateTime object.
     /// </summary>
@@ -104,5 +104,7 @@ public class WebhookVerifyRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(7, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

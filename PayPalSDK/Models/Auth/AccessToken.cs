@@ -37,7 +37,7 @@ public class AccessToken
     /// <summary>
     /// Gets the date and time when the access token was created.
     /// </summary>
-    [JsonIgnore] 
+    [JsonIgnore]
     public DateTime CreatedAt { get; } = DateTime.UtcNow;
 
     /// <summary>
@@ -50,5 +50,7 @@ public class AccessToken
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

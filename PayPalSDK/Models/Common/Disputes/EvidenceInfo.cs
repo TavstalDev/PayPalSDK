@@ -16,7 +16,7 @@ public class EvidenceInfo
     [FluentSkippable]
     [JsonPropertyName("tracking_info")]
     public List<TrackingInfo>? TrackingInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of refund IDs associated with the disputed transaction.
     /// </summary>
@@ -29,5 +29,7 @@ public class EvidenceInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -71,7 +71,7 @@ public class Invoicer
     [JsonPropertyName("tax_id")]
     [StringLength(100)]
     public string? TaxId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional notes provided by the invoicer.
     /// </summary>
@@ -107,7 +107,7 @@ public class Invoicer
     [JsonPropertyName("logo_url")]
     [StringLength(2000)]
     public string? LogoUrl { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the email address of the invoicer.
     /// </summary>
@@ -118,12 +118,15 @@ public class Invoicer
     [FluentSkippable]
     [JsonPropertyName("email_address")]
     [StringLength(254)]
-    [RegularExpression("^(?!\\.)(?:[A-Za-z0-9!#$&'*\\/=?^`{|}~_%+-]|\\.(?!\\.)){1,64}(?<!\\.)@(?:[A-Za-z0-9-]|\\.(?!\\.))+\\.[a-zA-Z]{2,}$")]
+    [RegularExpression(
+        "^(?!\\.)(?:[A-Za-z0-9!#$&'*\\/=?^`{|}~_%+-]|\\.(?!\\.)){1,64}(?<!\\.)@(?:[A-Za-z0-9-]|\\.(?!\\.))+\\.[a-zA-Z]{2,}$")]
     public string? EmailAddress { get; set; }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(10, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

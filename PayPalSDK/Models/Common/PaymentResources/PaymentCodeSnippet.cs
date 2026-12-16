@@ -17,7 +17,7 @@ public class PaymentCodeSnippet
     [FluentSkippable]
     [JsonPropertyName("single")]
     public CodeSnippetSingle? Single { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the stacked-layout code snippet configurations.
     /// </summary>
@@ -30,5 +30,7 @@ public class PaymentCodeSnippet
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

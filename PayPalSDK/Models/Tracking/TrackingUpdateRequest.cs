@@ -21,7 +21,7 @@ public class TrackingUpdateRequest : HttpRequestBase
     /// <param name="body">
     /// The tracker payload containing the updated shipment tracking details.
     /// </param>
-    public TrackingUpdateRequest([StringLength(100)] string id, Tracker body) 
+    public TrackingUpdateRequest([StringLength(100)] string id, Tracker body)
         : base(HttpMethod.Put, $"/v1/shipping/trackers/{id}")
     {
         // Serialize and attach the tracker payload using source-generated JSON metadata.

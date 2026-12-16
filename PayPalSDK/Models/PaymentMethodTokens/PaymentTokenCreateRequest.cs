@@ -18,7 +18,7 @@ public class PaymentTokenCreateRequest : HttpRequestBase<PaymentToken>
     /// <param name="body">
     /// The request body containing payment source and optional customer information.
     /// </param>
-    public PaymentTokenCreateRequest(PaymentTokenCreateRequestBody body) 
+    public PaymentTokenCreateRequest(PaymentTokenCreateRequestBody body)
         : base(HttpMethod.Post, $"/v3/vault/payment-tokens")
     {
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.PaymentTokenCreateRequestBody);

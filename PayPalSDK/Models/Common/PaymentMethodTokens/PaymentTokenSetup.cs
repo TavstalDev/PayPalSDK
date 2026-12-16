@@ -22,7 +22,7 @@ public class PaymentTokenSetup
     [StringLength(36)]
     [RegularExpression("^[0-9a-zA-Z_-]+$")]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the current lifecycle status of the payment token.
     /// </summary>
@@ -30,7 +30,7 @@ public class PaymentTokenSetup
     [FluentSkippable]
     [JsonPropertyName("status")]
     public EPaymentTokenSetupStatus? Status { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment source details associated with this token.
     /// </summary>
@@ -38,7 +38,7 @@ public class PaymentTokenSetup
     [FluentSkippable]
     [JsonPropertyName("payment_source")]
     public PaymentSource? PaymentSource { get; set; }
-    
+
     /// <summary>
     /// Gets or sets HATEOAS links related to this payment token resource.
     /// </summary>
@@ -46,7 +46,7 @@ public class PaymentTokenSetup
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets or sets customer information associated with this payment token.
     /// </summary>
@@ -59,5 +59,7 @@ public class PaymentTokenSetup
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

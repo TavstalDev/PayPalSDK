@@ -23,7 +23,7 @@ public class InvoiceGenerateQRRequestBody
     /// </summary>
     [FluentMember(1)]
     [FluentSkippable]
-    [JsonPropertyName("width")] 
+    [JsonPropertyName("width")]
     public int Width { get; set; } = 500;
 
     /// <summary>
@@ -31,12 +31,14 @@ public class InvoiceGenerateQRRequestBody
     /// </summary>
     [FluentMember(2)]
     [FluentSkippable]
-    [JsonPropertyName("height")] 
+    [JsonPropertyName("height")]
     public int Height { get; set; } = 500;
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

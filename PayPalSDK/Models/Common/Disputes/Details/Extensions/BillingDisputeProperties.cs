@@ -17,7 +17,7 @@ public class BillingDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("duplicate_transaction")]
     public DuplicateTransaction? DuplicateTransaction { get; set; }
-    
+
     /// <summary>
     /// Gets or sets details for disputes involving an incorrect transaction amount.
     /// </summary>
@@ -25,7 +25,7 @@ public class BillingDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("incorrect_transaction_amount")]
     public IncorrectTransactionAmount? IncorrectTransactionAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets details for disputes where payment was made by other means.
     /// </summary>
@@ -33,7 +33,7 @@ public class BillingDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("payment_by_other_means")]
     public PaymentByOtherMeans? PaymentByOtherMeans { get; set; }
-    
+
     /// <summary>
     /// Gets or sets details for disputes where an expected credit was not processed.
     /// </summary>
@@ -41,7 +41,7 @@ public class BillingDisputeProperties
     [FluentSkippable]
     [JsonPropertyName("credit_not_processed")]
     public CreditNotProcessed? CreditNotProcessed { get; set; }
-    
+
     /// <summary>
     /// Gets or sets details for disputes related to canceled recurring billing.
     /// </summary>
@@ -54,5 +54,7 @@ public class BillingDisputeProperties
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

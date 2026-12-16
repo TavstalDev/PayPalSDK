@@ -10,6 +10,7 @@ public enum ETaxIdType
 {
     /// <summary>Brazilian CPF tax identifier.</summary>
     BR_CPF = 0,
+
     /// <summary>Brazilian CNPJ tax identifier.</summary>
     BR_CNPJ = 1
 }

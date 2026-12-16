@@ -10,8 +10,10 @@ public enum EShippingCostType
 {
     /// <summary>Flat shipping cost.</summary>
     FLAT = 0,
+
     /// <summary>Tax calculated as a percentage.</summary>
     PERCENTAGE = 1,
+
     /// <summary>Combined tax setting.</summary>
     PREFERENCE = 2
 }

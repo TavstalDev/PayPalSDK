@@ -10,6 +10,7 @@ public enum EIntent
 {
     /// <summary>The payment intent is to capture funds.</summary>
     CAPTURE = 0,
+
     /// <summary>The payment intent is to authorize funds.</summary>
     AUTHORIZE = 1
 }

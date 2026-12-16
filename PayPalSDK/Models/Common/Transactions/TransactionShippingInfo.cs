@@ -20,7 +20,7 @@ public class TransactionShippingInfo
     [JsonPropertyName("name")]
     [StringLength(500)]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipping method or service level used for delivery.
     /// </summary>
@@ -29,7 +29,7 @@ public class TransactionShippingInfo
     [JsonPropertyName("method")]
     [StringLength(500)]
     public string? Method { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the primary shipping address.
     /// </summary>
@@ -37,7 +37,7 @@ public class TransactionShippingInfo
     [FluentSkippable]
     [JsonPropertyName("address")]
     public Address? Address { get; set; }
-    
+
     /// <summary>
     /// Gets or sets an alternate or secondary shipping address, when provided.
     /// </summary>
@@ -50,5 +50,7 @@ public class TransactionShippingInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

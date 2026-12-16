@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Subscriptions;
 
 public class SubscriptionCancelTests : TestBase
 {
-    public SubscriptionCancelTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Subscriptions/Cancel/sample1.json"]) { }
-    
+    public SubscriptionCancelTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Subscriptions/Cancel/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Cancel an existing subscription")]
     public async Task SubscriptionCancel_Sample1()
     {

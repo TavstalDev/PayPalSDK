@@ -19,7 +19,7 @@ public class WebhookEventType
     [FluentSkippable]
     [JsonPropertyName("name")]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the webhook event description.
     /// </summary>
@@ -35,5 +35,7 @@ public class WebhookEventType
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

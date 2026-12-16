@@ -19,7 +19,7 @@ public class LastPayment
     [FluentSkippable]
     [JsonPropertyName("status")]
     public ECaptureStatus? Status { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the amount of the last payment.
     /// </summary>
@@ -41,9 +41,10 @@ public class LastPayment
     [Required]
     [JsonPropertyName("time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? Time { get; set; }
-    
+
     /// <summary>
     /// Gets the time of the last payment as a nullable DateTime object.
     /// </summary>
@@ -53,5 +54,7 @@ public class LastPayment
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

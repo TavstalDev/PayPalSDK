@@ -10,6 +10,7 @@ public enum EDisputeUpdateAction
 {
     /// <summary>Evidence submitted by the buyer.</summary>
     BUYER_EVIDENCE = 0,
+
     /// <summary>Evidence submitted by the seller.</summary>
     SELLER_EVIDENCE = 1
 }

@@ -22,7 +22,7 @@ public class TrackerInformation
     [StringLength(50)]
     [Required]
     public string? TransactionId { get; set; }
-   
+
     /// <summary>
     /// Gets or sets the shipment tracking number provided by the carrier.
     /// </summary>
@@ -31,7 +31,7 @@ public class TrackerInformation
     [JsonPropertyName("tracking_number")]
     [StringLength(64)]
     public string? TrackingNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a custom carrier name when the carrier is not covered by predefined values.
     /// </summary>
@@ -40,7 +40,7 @@ public class TrackerInformation
     [JsonPropertyName("carrier_name_other")]
     [StringLength(64)]
     public string? CarrierNameOther { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the postage payment identifier associated with the shipment.
     /// </summary>
@@ -49,7 +49,7 @@ public class TrackerInformation
     [JsonPropertyName("postage_payment_id")]
     [StringLength(64)]
     public string? PostagePaymentId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether the buyer should be notified about tracking updates.
     /// </summary>
@@ -57,7 +57,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("notify_buyer")]
     public bool NotifyBuyer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the quantity of items associated with this tracker.
     /// </summary>
@@ -65,7 +65,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("quantity")]
     public int Quantity { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether the tracking number has been validated.
     /// </summary>
@@ -73,7 +73,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("tracking_number_validated")]
     public bool TrackingNumberValidated { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipment direction.
     /// </summary>
@@ -81,7 +81,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("shipment_direction")]
     public EShippingDirection? ShipmentDirection { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the name of the entity that uploaded the shipment information.
     /// </summary>
@@ -89,7 +89,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("shipment_uploader")]
     public EShipmentUploader? ShipmentUploader { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the account identifier associated with this tracker.
     /// </summary>
@@ -98,7 +98,7 @@ public class TrackerInformation
     [JsonPropertyName("account_id")]
     [StringLength(13)]
     public string? AccountId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the URL where tracking details can be viewed.
     /// </summary>
@@ -108,7 +108,7 @@ public class TrackerInformation
     [StringLength(250)]
     [RegularExpression("^.*$")]
     public string? TrackingUrl { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the fulfillment provider handling the shipment.
     /// </summary>
@@ -117,7 +117,7 @@ public class TrackerInformation
     [JsonPropertyName("fulfillment_provider")]
     [StringLength(64)]
     public string? FulfillmentProvider { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of links related to the tracker.
     /// </summary>
@@ -125,7 +125,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("links")]
     public List<Link>? Links { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tracking number type.
     /// </summary>
@@ -133,7 +133,7 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("tracking_number_type")]
     public ETrackingNumberType? TrackingNumberType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the current tracking status.
     /// </summary>
@@ -141,7 +141,7 @@ public class TrackerInformation
     [Required]
     [JsonPropertyName("status")]
     public ETrackingStatus? Status { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipment date in <c>yyyy-MM-dd</c> format.
     /// </summary>
@@ -151,7 +151,7 @@ public class TrackerInformation
     [StringLength(10)]
     [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$")]
     public string? ShipmentDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the carrier identifier or name.
     /// </summary>
@@ -159,17 +159,18 @@ public class TrackerInformation
     [FluentSkippable]
     [JsonPropertyName("carrier")]
     public ECarrier? Carrier { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the last tracking update time as an ISO 8601 string.
     /// </summary>
     [FluentMember(17)]
     [FluentSkippable]
     [JsonPropertyName("last_update_time")]
-    [StringLength(maximumLength:64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [StringLength(maximumLength: 64, MinimumLength = 20)]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? LastUpdateTime { get; set; }
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="LastUpdateTime"/>, if valid.
     /// </summary>
@@ -179,5 +180,7 @@ public class TrackerInformation
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(18, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

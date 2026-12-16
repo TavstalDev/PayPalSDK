@@ -10,6 +10,7 @@ public enum EDisputeFundType
 {
     /// <summary>Debit fund type.</summary>
     DEBIT = 0,
+
     /// <summary>Credit fund type.</summary>
     CREDIT = 1
 }

@@ -63,5 +63,7 @@ public class CycleExecution
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Disputes;
 
 public class DisputesPartiallyUpdateTests : TestBase
 {
-    public DisputesPartiallyUpdateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Disputes/PartiallyUpdate/sample1.json"]) { }
-    
+    public DisputesPartiallyUpdateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Disputes/PartiallyUpdate/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Partially Update Dispute by adding partner action - Success")]
     public async Task PartiallyUpdate_Sample1()
     {
@@ -19,12 +22,12 @@ public class DisputesPartiallyUpdateTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<List<UpdateOperation>>();
         body.Should().NotBeNull();
-        
+
         var request = new DisputePartiallyUpdateRequest("PP-D-27803", body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        
+
         _testOutputHelper.WriteLine("Successfully updated dispute partially update");
     }
 }

@@ -17,7 +17,8 @@ public class InvoiceGenerateQRRequest : HttpRequestBase
     /// <param name="action">The QR code action to encode. Defaults to <c>"pay"</c>.</param>
     /// <param name="width">The width of the generated QR code image in pixels. Defaults to <c>500</c>.</param>
     /// <param name="height">The height of the generated QR code image in pixels. Defaults to <c>500</c>.</param>
-    public InvoiceGenerateQRRequest(string invoiceId, string action = "pay", int width = 500, int height = 500) : base(HttpMethod.Post, 
+    public InvoiceGenerateQRRequest(string invoiceId, string action = "pay", int width = 500, int height = 500) : base(
+        HttpMethod.Post,
         $"/v2/invoicing/invoices/{invoiceId}/generate-qr-code")
     {
         Content = JsonContent.Create(new InvoiceGenerateQRRequestBody

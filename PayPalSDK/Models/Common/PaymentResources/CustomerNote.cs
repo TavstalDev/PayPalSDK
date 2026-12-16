@@ -17,7 +17,7 @@ public class CustomerNote
     [FluentSkippable]
     [JsonPropertyName("required")]
     public bool Required { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the label shown for the customer note field.
     /// </summary>
@@ -31,5 +31,7 @@ public class CustomerNote
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

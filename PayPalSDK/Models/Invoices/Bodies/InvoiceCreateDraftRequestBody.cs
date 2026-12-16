@@ -59,7 +59,7 @@ public class InvoiceCreateDraftRequestBody
     [FluentSkippable]
     [JsonPropertyName("configuration")]
     public InvoiceConfig? Configuration { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total amount breakdown for the invoice.
     /// </summary>
@@ -83,7 +83,7 @@ public class InvoiceCreateDraftRequestBody
     [FluentSkippable]
     [JsonPropertyName("refunds")]
     public List<RefundPaymentBody>? Refunds { get; set; }
-    
+
     /// <summary>
     /// Gets or sets invoice behavior and presentation settings,
     /// such as payment terms, reminders, and display preferences.
@@ -97,5 +97,7 @@ public class InvoiceCreateDraftRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(10, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

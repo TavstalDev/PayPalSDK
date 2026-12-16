@@ -19,7 +19,7 @@ public class PaymentTokenCreateRequestBody
     [JsonPropertyName("payment_source")]
     [Required]
     public PaymentSource? PaymentSource { get; set; }
-    
+
     /// <summary>
     /// Gets or sets optional customer information associated with the payment token.
     /// </summary>
@@ -32,5 +32,7 @@ public class PaymentTokenCreateRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

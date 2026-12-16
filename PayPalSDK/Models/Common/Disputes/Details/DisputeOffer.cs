@@ -19,7 +19,7 @@ public class DisputeOffer
     [FluentSkippable]
     [JsonPropertyName("history")]
     public List<DisputeHistory>? History { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the amount requested by the buyer.
     /// </summary>
@@ -27,7 +27,7 @@ public class DisputeOffer
     [FluentSkippable]
     [JsonPropertyName("buyer_requested_amount")]
     public Money? BuyerRequestedAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the amount offered by the seller.
     /// </summary>
@@ -35,7 +35,7 @@ public class DisputeOffer
     [FluentSkippable]
     [JsonPropertyName("seller_offered_amount")]
     public Money? SellerOfferedAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the offer type code.
     /// </summary>
@@ -48,5 +48,7 @@ public class DisputeOffer
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

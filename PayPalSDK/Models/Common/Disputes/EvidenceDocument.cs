@@ -18,7 +18,7 @@ public class EvidenceDocument
     [JsonPropertyName("name")]
     [StringLength(2000)]
     public string? Name { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the URL of the evidence document. This property can be null and represents the location of the document.
     /// </summary>
@@ -31,5 +31,7 @@ public class EvidenceDocument
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

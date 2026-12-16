@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Invoices;
 
 public class InvoiceDeleteExternalPaymentRequestTests : TestBase
 {
-    public InvoiceDeleteExternalPaymentRequestTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Invoices/DeleteExternalPayment/sample1.json"]) { }
-    
+    public InvoiceDeleteExternalPaymentRequestTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Invoices/DeleteExternalPayment/sample1.json"])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 204 - Delete External Payment")]
     public async Task InvoiceDeleteExternalPayment_Sample1()

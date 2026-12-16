@@ -21,7 +21,7 @@ public class DisputedTransaction
     [JsonPropertyName("buyer_transaction_id")]
     [StringLength(255)]
     public string? BuyerTransactionId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transaction identifier as seen by the seller.
     /// </summary>
@@ -30,7 +30,7 @@ public class DisputedTransaction
     [JsonPropertyName("seller_transaction_id")]
     [StringLength(255)]
     public string? SellerTransactionId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the external reference identifier associated with the transaction.
     /// </summary>
@@ -39,7 +39,7 @@ public class DisputedTransaction
     [JsonPropertyName("reference_id")]
     [StringLength(255)]
     public string? ReferenceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the status of the disputed transaction.
     /// </summary>
@@ -47,7 +47,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("transaction_status")]
     public EDisputeTransactionStatus? TransactionStatus { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the merchant invoice number linked to the transaction.
     /// </summary>
@@ -56,7 +56,7 @@ public class DisputedTransaction
     [JsonPropertyName("invoice_number")]
     [StringLength(127)]
     public string? InvoiceNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets custom merchant data associated with the transaction.
     /// </summary>
@@ -65,7 +65,7 @@ public class DisputedTransaction
     [JsonPropertyName("custom")]
     [StringLength(2000)]
     public string? Custom { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the line items included in the disputed transaction.
     /// </summary>
@@ -73,7 +73,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("items")]
     public List<DisputeItem>? Items { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transaction creation timestamp in ISO 8601 / RFC 3339 format.
     /// </summary>
@@ -81,9 +81,10 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("create_time")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CreateTime { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the total disputed amount for the transaction.
     /// </summary>
@@ -91,7 +92,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("gross_amount")]
     public Money? GrossAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets asset-level details related to the transaction amount.
     /// </summary>
@@ -99,7 +100,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("gross_asset")]
     public Asset? GrossAsset { get; set; }
-    
+
     /// <summary>
     /// Gets or sets buyer information associated with the transaction.
     /// </summary>
@@ -107,7 +108,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("buyer")]
     public Buyer? Buyer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets seller information associated with the transaction.
     /// </summary>
@@ -115,7 +116,7 @@ public class DisputedTransaction
     [FluentSkippable]
     [JsonPropertyName("seller")]
     public Seller? Seller { get; set; }
-    
+
     /// <summary>
     /// Gets the <see cref="CreateTime"/> value parsed as a <see cref="DateTime"/>, if valid.
     /// </summary>
@@ -125,5 +126,7 @@ public class DisputedTransaction
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(12, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

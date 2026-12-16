@@ -15,7 +15,8 @@ public class PaymentResourceRetrieveRequest : HttpRequestBase<PaymentResourceBod
     /// <param name="id">
     /// The unique identifier of the payment resource to retrieve.
     /// </param>
-    public PaymentResourceRetrieveRequest([StringLength(127)] string id) 
+    public PaymentResourceRetrieveRequest([StringLength(127)] string id)
         : base(HttpMethod.Get, $"/v1/checkout/payment-resources/{id}")
-    { }
+    {
+    }
 }

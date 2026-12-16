@@ -8,9 +8,13 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.CurrencyExchange;
 
 public class CurrencyExchangeCreateTests : TestBase
 {
-    public CurrencyExchangeCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/CurrencyExchange/Create/sample1.json", "Resources/CurrencyExchange/Create/sample2.json", 
-        "Resources/CurrencyExchange/Create/sample3.json", "Resources/CurrencyExchange/Create/sample4.json"]) { }
-    
+    public CurrencyExchangeCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, [
+        "Resources/CurrencyExchange/Create/sample1.json", "Resources/CurrencyExchange/Create/sample2.json",
+        "Resources/CurrencyExchange/Create/sample3.json", "Resources/CurrencyExchange/Create/sample4.json"
+    ])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 200 - Exchange Rate Quote")]
     public async Task CreateCurrencyExchange_Sample1()
@@ -28,10 +32,10 @@ public class CurrencyExchangeCreateTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Count: " + objectResponse!.ExchangeQuoteRates!.Count);
     }
-    
+
     [Fact(DisplayName = "Sample 2 - 400 - invalid currency amount")]
     public async Task CreateCurrencyExchange_Sample2()
     {
@@ -48,11 +52,11 @@ public class CurrencyExchangeCreateTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 3 - 403 - Exchange Currency for currency code.")]
     public async Task CreateCurrencyExchange_Sample3()
     {
@@ -69,11 +73,11 @@ public class CurrencyExchangeCreateTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 4 - 500 - Exchange Currency for currency code.")]
     public async Task CreateCurrencyExchange_Sample4()
     {
@@ -90,7 +94,7 @@ public class CurrencyExchangeCreateTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }

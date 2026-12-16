@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Disputes;
 
 public class DisputesAcceptClaimTests : TestBase
 {
-    public DisputesAcceptClaimTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Disputes/AcceptClaim/sample1.json"]) { }
-    
+    public DisputesAcceptClaimTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Disputes/AcceptClaim/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Accept Claim with Item Return and provide shipment label")]
     public async Task DisputeAcceptClaim_Sample1()
     {
@@ -19,14 +22,14 @@ public class DisputesAcceptClaimTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<DisputeAcceptClaimRequestBody>();
         body.Should().NotBeNull();
-        
+
         var request = new DisputeAcceptClaimRequest("PP-D-27803", body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Links: " + objectResponse!.Links!.Count);
     }
 }

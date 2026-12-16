@@ -7,9 +7,14 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Payments;
 
 public class RefundPaymentDetailsTests : TestBase
 {
-    public RefundPaymentDetailsTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Payments/RefundDetails/sample1.json", "Resources/Payments/RefundDetails/sample2.json", 
-        "Resources/Payments/RefundDetails/sample3.json", "Resources/Payments/RefundDetails/sample4.json", "Resources/Payments/RefundDetails/sample5.json"]) { }
-    
+    public RefundPaymentDetailsTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, [
+        "Resources/Payments/RefundDetails/sample1.json", "Resources/Payments/RefundDetails/sample2.json",
+        "Resources/Payments/RefundDetails/sample3.json", "Resources/Payments/RefundDetails/sample4.json",
+        "Resources/Payments/RefundDetails/sample5.json"
+    ])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 200 - Shows details for a refund, by ID, with platform fees.")]
     public async Task RefundPaymentDetails_Sample1()
@@ -22,7 +27,7 @@ public class RefundPaymentDetailsTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Order ID: " + objectResponse!.Id);
         _testOutputHelper.WriteLine("Order Status: " + objectResponse.Status);
         objectResponse.Links.Should().NotBeNull();
@@ -30,7 +35,7 @@ public class RefundPaymentDetailsTests : TestBase
         foreach (var link in objectResponse.Links!)
             _testOutputHelper.WriteLine(link.ToString());
     }
-    
+
     [Fact(DisplayName = "Sample 2 - 401 - Example for unauthorized request.")]
     public async Task RefundPaymentDetails_Sample2()
     {
@@ -42,11 +47,11 @@ public class RefundPaymentDetailsTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 3 - 403 - Example for a forbidden request.")]
     public async Task RefundPaymentDetails_Sample3()
     {
@@ -58,11 +63,11 @@ public class RefundPaymentDetailsTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 4 - 404 - Example for a request to a resource that does not exist.")]
     public async Task RefundPaymentDetails_Sample4()
     {
@@ -74,11 +79,11 @@ public class RefundPaymentDetailsTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 5 - 500 - Example for a request that fails for reasons internal to the server.\n")]
     public async Task RefundPaymentDetails_Sample5()
     {
@@ -90,7 +95,7 @@ public class RefundPaymentDetailsTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }

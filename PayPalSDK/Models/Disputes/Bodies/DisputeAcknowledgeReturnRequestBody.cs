@@ -19,7 +19,7 @@ public class DisputeAcknowledgeReturnRequestBody
     [JsonPropertyName("note")]
     [StringLength(2000)]
     public string? Note { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of evidences to be submitted for acknowledging the return in the dispute.
     /// </summary>
@@ -32,5 +32,7 @@ public class DisputeAcknowledgeReturnRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

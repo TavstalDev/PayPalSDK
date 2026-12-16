@@ -152,7 +152,7 @@ public class PaymentSource
     [FluentSkippable]
     [JsonPropertyName("apple_pay")]
     public ApplePaySource? ApplePay { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the Google Pay payment source.
     /// </summary>
@@ -179,5 +179,7 @@ public class PaymentSource
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(15, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

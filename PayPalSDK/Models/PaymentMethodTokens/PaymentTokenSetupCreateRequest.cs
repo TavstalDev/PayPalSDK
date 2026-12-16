@@ -16,7 +16,7 @@ public class PaymentTokenSetupCreateRequest : HttpRequestBase<PaymentTokenSetup>
     /// with the payload required to create a setup token.
     /// </summary>
     /// <param name="body">The request body containing payment source and optional customer information.</param>
-    public PaymentTokenSetupCreateRequest(PaymentTokenCreateRequestBody body) 
+    public PaymentTokenSetupCreateRequest(PaymentTokenCreateRequestBody body)
         : base(HttpMethod.Post, $"/v3/vault/setup-tokens")
     {
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.PaymentTokenCreateRequestBody);
@@ -32,5 +32,4 @@ public class PaymentTokenSetupCreateRequest : HttpRequestBase<PaymentTokenSetup>
         Headers.Add("PayPal-Partner-Attribution-Id", paypalPartnerAttributionId);
         return this;
     }
-    
 }

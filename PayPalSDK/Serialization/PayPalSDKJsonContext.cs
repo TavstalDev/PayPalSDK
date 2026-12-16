@@ -62,7 +62,8 @@ namespace Tavstal.PayPalSDK.Serialization;
 /// <summary>
 /// Represents a JSON serialization context for the PayPal SDK, providing serialization and deserialization capabilities for various PayPal SDK models.
 /// </summary>
-[JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, UseStringEnumConverter = true)]
+[JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    UseStringEnumConverter = true)]
 [JsonSerializable(typeof(JsonElement))]
 [JsonSerializable(typeof(object))]
 [JsonSerializable(typeof(AccessToken))]

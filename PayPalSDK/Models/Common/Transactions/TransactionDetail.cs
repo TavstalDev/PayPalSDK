@@ -52,7 +52,7 @@ public class TransactionDetail
     [FluentSkippable]
     [JsonPropertyName("store_info")]
     public TransactionStoreInfo? StoreInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets auction-specific metadata when the transaction originates
     /// from or is linked to an auction flow.
@@ -61,7 +61,7 @@ public class TransactionDetail
     [FluentSkippable]
     [JsonPropertyName("auction_info")]
     public TransactionAuctionInfo? AuctionInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets incentive-related information (for example promotions,
     /// discounts, or reward program data) applied to the transaction.
@@ -75,5 +75,7 @@ public class TransactionDetail
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(7, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

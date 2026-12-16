@@ -40,7 +40,7 @@ public class InvoiceSendRequestBody
     [FluentMember(2)]
     [FluentSkippable]
     [JsonPropertyName("send_to_invoicer")]
-    public bool SendToInvoicer { get; set; } 
+    public bool SendToInvoicer { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether to send the invoice to the recipient.
@@ -62,5 +62,7 @@ public class InvoiceSendRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(5, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

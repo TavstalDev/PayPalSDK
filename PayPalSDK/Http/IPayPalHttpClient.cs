@@ -66,7 +66,7 @@ public interface IPayPalHttpClient
     /// Provides operations for managing webhooks and event subscriptions.
     /// </summary>
     WebhooksClient Webhooks { get; }
-    
+
     /// <summary>
     /// Sends an HTTP request to the PayPal API.
     /// </summary>

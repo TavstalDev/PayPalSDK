@@ -14,7 +14,9 @@ public sealed class PaymentMethodTokensClient : ClientBase
     /// Initializes a new instance of the <see cref="PaymentMethodTokensClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public PaymentMethodTokensClient(IPayPalHttpClient client) : base(client) { }
+    public PaymentMethodTokensClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a payment method token.
@@ -41,7 +43,8 @@ public sealed class PaymentMethodTokensClient : ClientBase
     /// A result containing the requested <see cref="PaymentToken"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<PaymentToken, ErrorResponse>> GetAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<Result<PaymentToken, ErrorResponse>> GetAsync(string id,
+        CancellationToken cancellationToken = default)
     {
         var request = new PaymentTokenRetrieveRequest(id);
         return await ExecuteAsync(request, cancellationToken);
@@ -78,7 +81,7 @@ public sealed class PaymentMethodTokensClient : ClientBase
         var request = new PaymentTokenSetupRetrieveRequest(id);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Lists payment method tokens for a specific customer.
     /// </summary>
@@ -91,7 +94,8 @@ public sealed class PaymentMethodTokensClient : ClientBase
     /// A result containing <see cref="PaymentTokenListAllResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<PaymentTokenListAllResponseBody, ErrorResponse>> ListAsync(string customerId, int pageSize = 5, int page = 1, bool totalRequired = false, CancellationToken cancellationToken = default)
+    public async Task<Result<PaymentTokenListAllResponseBody, ErrorResponse>> ListAsync(string customerId,
+        int pageSize = 5, int page = 1, bool totalRequired = false, CancellationToken cancellationToken = default)
     {
         var request = new PaymentTokenListAllRequest(customerId, pageSize, page, totalRequired);
         return await ExecuteAsync(request, cancellationToken);

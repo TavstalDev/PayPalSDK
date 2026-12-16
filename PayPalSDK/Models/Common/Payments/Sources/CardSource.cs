@@ -61,7 +61,7 @@ public class CardSource
     [StringLength(7)]
     [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])$")]
     public string? Expiry { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the card brand (e.g., Visa, MasterCard).
     /// </summary>
@@ -144,5 +144,7 @@ public class CardSource
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(11, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -19,7 +19,7 @@ public class DisputeRefundTransaction
     [JsonPropertyName("id")]
     [StringLength(255)]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the gross amount of the refund transaction associated with the dispute.
     /// </summary>
@@ -27,7 +27,7 @@ public class DisputeRefundTransaction
     [FluentSkippable]
     [JsonPropertyName("gross_amount")]
     public Money? GrossAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the creation time of the refund transaction associated with the dispute, in ISO 8601 format.
     /// </summary>
@@ -35,12 +35,15 @@ public class DisputeRefundTransaction
     [FluentSkippable]
     [JsonPropertyName("create_time")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CreateTime { get; set; }
 
     /// <summary>
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

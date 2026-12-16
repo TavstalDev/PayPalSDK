@@ -22,7 +22,7 @@ public class TransactionInfo
     [JsonPropertyName("paypal_account_id")]
     [StringLength(24)]
     public string? PayPalAccountId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the unique PayPal transaction identifier.
     /// </summary>
@@ -31,7 +31,7 @@ public class TransactionInfo
     [JsonPropertyName("transaction_id")]
     [StringLength(24)]
     public string? TransactionId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a PayPal reference identifier linked to this transaction.
     /// </summary>
@@ -40,7 +40,7 @@ public class TransactionInfo
     [JsonPropertyName("paypal_reference_id")]
     [StringLength(24)]
     public string? PayPalReferenceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the type code for <see cref="PayPalReferenceId"/>.
     /// </summary>
@@ -48,7 +48,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("paypal_reference_id_type")]
     public EPayPalReferenceIdType? PayPalReferenceIdType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transaction event code describing the event category.
     /// </summary>
@@ -57,7 +57,7 @@ public class TransactionInfo
     [JsonPropertyName("transaction_event_code")]
     [StringLength(5)]
     public string? TransactionEventCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transaction status code.
     /// </summary>
@@ -65,7 +65,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("transaction_status")]
     public ETransactionSearchStatus? TransactionStatus { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the subject or title associated with the transaction.
     /// </summary>
@@ -74,7 +74,7 @@ public class TransactionInfo
     [JsonPropertyName("transaction_subject")]
     [StringLength(256)]
     public string? TransactionSubject { get; set; }
-    
+
     /// <summary>
     /// Gets or sets an optional note attached to the transaction.
     /// </summary>
@@ -83,7 +83,7 @@ public class TransactionInfo
     [JsonPropertyName("transaction_note")]
     [StringLength(4000)]
     public string? TransactionNote { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment tracking identifier for correlating payment flows.
     /// </summary>
@@ -92,7 +92,7 @@ public class TransactionInfo
     [JsonPropertyName("payment_tracking_id")]
     [StringLength(127)]
     public string? PaymentTrackingId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the bank-side reference identifier when available.
     /// </summary>
@@ -101,7 +101,7 @@ public class TransactionInfo
     [JsonPropertyName("bank_reference_id")]
     [StringLength(127)]
     public string? BankReferenceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the merchant invoice identifier associated with the transaction.
     /// </summary>
@@ -110,7 +110,7 @@ public class TransactionInfo
     [JsonPropertyName("invoice_id")]
     [StringLength(127)]
     public string? InvoiceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a merchant-defined custom field value.
     /// </summary>
@@ -119,7 +119,7 @@ public class TransactionInfo
     [JsonPropertyName("custom_field")]
     [StringLength(127)]
     public string? CustomField { get; set; }
-    
+
     /// <summary>
     /// Gets or sets seller protection eligibility information.
     /// 01. Eligible; 02. Not eligible; 03. Partially eligible.
@@ -129,7 +129,7 @@ public class TransactionInfo
     [JsonPropertyName("protection_eligibility")]
     [StringLength(2)]
     public string? ProtectionEligibility { get; set; }
-    
+
     /// <summary>
     /// Gets or sets credit term details when applicable.
     /// </summary>
@@ -138,7 +138,7 @@ public class TransactionInfo
     [JsonPropertyName("credit_term")]
     [StringLength(25)]
     public string? CreditTerm { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment method type used for the transaction.
     /// </summary>
@@ -147,7 +147,7 @@ public class TransactionInfo
     [JsonPropertyName("payment_method_type")]
     [StringLength(20)]
     public string? PaymentMethodType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the instrument type used to fund the transaction.
     /// </summary>
@@ -156,7 +156,7 @@ public class TransactionInfo
     [JsonPropertyName("instrument_type")]
     [StringLength(64)]
     public string? InstrumentType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a more specific instrument subtype.
     /// </summary>
@@ -165,7 +165,7 @@ public class TransactionInfo
     [JsonPropertyName("instrument_sub_type")]
     [StringLength(64)]
     public string? InstrumentSubType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the decline code when a transaction is declined.
     /// </summary>
@@ -174,7 +174,7 @@ public class TransactionInfo
     [JsonPropertyName("decline_code")]
     [StringLength(50)]
     public string? DeclineCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transaction initiation timestamp in ISO 8601 format.
     /// </summary>
@@ -182,9 +182,10 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("transaction_initiation_date")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? TransactionInitiationDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the last-updated timestamp for the transaction in ISO 8601 format.
     /// </summary>
@@ -192,9 +193,10 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("transaction_updated_date")]
     [StringLength(64, MinimumLength = 20)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? TransactionUpdatedDate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the primary transaction amount.
     /// </summary>
@@ -202,7 +204,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("transaction_amount")]
     public Money? TransactionAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the fee amount charged for the transaction.
     /// </summary>
@@ -210,7 +212,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("fee_amount")]
     public Money? FeeAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the discount amount applied to the transaction.
     /// </summary>
@@ -218,7 +220,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("discount_amount")]
     public Money? DiscountAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the insurance amount associated with the transaction.
     /// </summary>
@@ -226,7 +228,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("insurance_amount")]
     public Money? InsuranceAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the sales tax amount for the transaction.
     /// </summary>
@@ -234,7 +236,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("sales_tax_amount")]
     public Money? SalesTaxAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipping amount charged in the transaction.
     /// </summary>
@@ -242,7 +244,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("shipping_amount")]
     public Money? ShippingAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets any discount applied to shipping charges.
     /// </summary>
@@ -250,7 +252,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("shipping_discount_amount")]
     public Money? ShippingDiscountAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets other miscellaneous amount components.
     /// </summary>
@@ -258,7 +260,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("other_amount")]
     public Money? OtherAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tip amount included in the transaction.
     /// </summary>
@@ -266,7 +268,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("tip_amount")]
     public Money? TipAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the ending account balance after this transaction.
     /// </summary>
@@ -274,7 +276,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("ending_balance")]
     public Money? EndingBalance { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the available account balance after this transaction.
     /// </summary>
@@ -282,7 +284,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("available_balance")]
     public Money? AvailableBalance { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the transactional fee portion related to credit usage.
     /// </summary>
@@ -290,7 +292,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("credit_transactional_fee")]
     public Money? CreditTransactionalFee { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the promotional fee portion related to credit usage.
     /// </summary>
@@ -298,7 +300,7 @@ public class TransactionInfo
     [FluentSkippable]
     [JsonPropertyName("credit_promotional_fee")]
     public Money? CreditPromotionalFee { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the annual percentage rate (APR) as a numeric string.
     /// </summary>
@@ -307,13 +309,13 @@ public class TransactionInfo
     [JsonPropertyName("annual_percentage_rate")]
     [RegularExpression("^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$")]
     public string? AnnualPercentageRate { get; set; }
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> value of <see cref="TransactionInitiationDate"/>,
     /// or <see langword="null"/> when unavailable or invalid.
     /// </summary>
     public DateTime? TransactionInitiationDateAsDateTime => DateTimeHelper.FromISO8601(TransactionInitiationDate);
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> value of <see cref="TransactionUpdatedDate"/>,
     /// or <see langword="null"/> when unavailable or invalid.
@@ -324,5 +326,7 @@ public class TransactionInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(34, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

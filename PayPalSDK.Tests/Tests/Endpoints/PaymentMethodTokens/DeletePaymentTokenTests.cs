@@ -7,23 +7,27 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.PaymentMethodTokens;
 
 public class DeletePaymentTokenTests : TestBase
 {
-    public DeletePaymentTokenTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/PaymentMethodTokens/Delete/sample1.json", "Resources/PaymentMethodTokens/Delete/sample2.json", 
-        "Resources/PaymentMethodTokens/Delete/sample3.json", "Resources/PaymentMethodTokens/Delete/sample4.json"]) { }
-    
+    public DeletePaymentTokenTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, [
+        "Resources/PaymentMethodTokens/Delete/sample1.json", "Resources/PaymentMethodTokens/Delete/sample2.json",
+        "Resources/PaymentMethodTokens/Delete/sample3.json", "Resources/PaymentMethodTokens/Delete/sample4.json"
+    ])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 204 - Delete Payment Token")]
     public async Task DeletePaymentToken_Sample1()
     {
         var resource = _resources[0];
         var client = FakeHttpHelpers.CreateClient(resource.Responder);
-        
+
         var request = new PaymentTokenDeleteRequest("8kk8451t");
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
         _testOutputHelper.WriteLine("Payment token deleted successfully.");
     }
-    
+
     [Fact(DisplayName = "Sample 2 - 400 - Delete Payment Token - 400 Bad Request Error - Invalid Parameter Syntax")]
     public async Task DeletePaymentToken_Sample2()
     {
@@ -36,12 +40,13 @@ public class DeletePaymentTokenTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
-    [Fact(DisplayName = "Sample 3 - 403 - Delete Payment Token - 403 Forbidden Error - No Permission for the Payment Token")]
+
+    [Fact(DisplayName =
+        "Sample 3 - 403 - Delete Payment Token - 403 Forbidden Error - No Permission for the Payment Token")]
     public async Task DeletePaymentToken_Sample3()
     {
         var resource = _resources[2];
@@ -53,11 +58,11 @@ public class DeletePaymentTokenTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 4 - 500 - Delete Payment Token - 500 Internal Server Error")]
     public async Task DeletePaymentToken_Sample4()
     {
@@ -70,7 +75,7 @@ public class DeletePaymentTokenTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }

@@ -3,7 +3,7 @@ using Tavstal.PayPalSDK.Models.Tracking;
 using Tavstal.PayPalSDK.Models.Tracking.Bodies;
 
 namespace Tavstal.PayPalSDK.Http.Clients;
- 
+
 /// <summary>
 /// Provides methods for interacting with the PayPal Tracking API,
 /// including adding, listing, and updating shipment trackers.
@@ -14,7 +14,9 @@ public sealed class TrackingClient : ClientBase
     /// Initializes a new instance of <see cref="TrackingClient"/>.
     /// </summary>
     /// <param name="client">The <see cref="IPayPalHttpClient"/> used to send HTTP requests.</param>
-    public TrackingClient(IPayPalHttpClient client) : base(client) { }
+    public TrackingClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Adds tracking information for one or more shipments.
@@ -43,7 +45,8 @@ public sealed class TrackingClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing <see cref="TrackerInformation"/>
     /// on success, or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<TrackerInformation, ErrorResponse>> ListAsync(string transactionId, string? trackingNumber = null, string? accountId = null,
+    public async Task<Result<TrackerInformation, ErrorResponse>> ListAsync(string transactionId,
+        string? trackingNumber = null, string? accountId = null,
         CancellationToken cancellationToken = default)
     {
         var request = new TrackingListRequest(transactionId, trackingNumber, accountId);

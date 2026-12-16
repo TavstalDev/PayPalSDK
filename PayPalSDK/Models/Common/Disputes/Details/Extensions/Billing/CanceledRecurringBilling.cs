@@ -18,7 +18,7 @@ public class CanceledRecurringBilling
     [FluentSkippable]
     [JsonPropertyName("expected_refund")]
     public Money? ExpectedRefund { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the details of the cancellation for the recurring billing.
     /// </summary>
@@ -31,5 +31,7 @@ public class CanceledRecurringBilling
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

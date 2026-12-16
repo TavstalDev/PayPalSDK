@@ -22,7 +22,7 @@ public class PaymentCaptureRequest : HttpRequestBase<CapturedPaymentBody>
         // Sets the content of the HTTP request using the provided body and JSON serialization options.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.PaymentCaptureRequestBody);
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

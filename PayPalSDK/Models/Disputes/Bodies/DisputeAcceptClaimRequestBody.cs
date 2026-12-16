@@ -22,7 +22,7 @@ public class DisputeAcceptClaimRequestBody
     [StringLength(2000)]
     [Required]
     public string? Note { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the reason code for accepting the claim.
     /// </summary>
@@ -30,7 +30,7 @@ public class DisputeAcceptClaimRequestBody
     [FluentSkippable]
     [JsonPropertyName("accept_claim_reason")]
     public EDisputeAcceptClaimReason? AcceptClaimReason { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the merchant invoice identifier associated with the disputed transaction.
     /// </summary>
@@ -39,7 +39,7 @@ public class DisputeAcceptClaimRequestBody
     [JsonPropertyName("invoice_id")]
     [StringLength(127)]
     public string? InvoiceId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets shipment details for returned items, when applicable.
     /// </summary>
@@ -47,7 +47,7 @@ public class DisputeAcceptClaimRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipment_info")]
     public List<ShipmentInfo>? ReturnShipmentInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the return shipping address for the disputed item.
     /// </summary>
@@ -55,7 +55,7 @@ public class DisputeAcceptClaimRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipping_address")]
     public Address? ReturnShippingAddress { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional return shipping information, such as tracking or carrier details.
     /// </summary>
@@ -63,7 +63,7 @@ public class DisputeAcceptClaimRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipping_address_info")]
     public ReturnShippingInfo? ReturnShippingAddressInfo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the refund amount offered when accepting the claim.
     /// </summary>
@@ -71,7 +71,7 @@ public class DisputeAcceptClaimRequestBody
     [FluentSkippable]
     [JsonPropertyName("refund_amount")]
     public Money? RefundAmount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the claim acceptance type defined by the disputes API.
     /// </summary>
@@ -86,5 +86,7 @@ public class DisputeAcceptClaimRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

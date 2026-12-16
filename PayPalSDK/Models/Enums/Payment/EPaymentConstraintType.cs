@@ -10,6 +10,7 @@ public enum EPaymentConstraintType
 {
     /// <summary>Include the specified items.</summary>
     INCLUDE = 0,
+
     /// <summary>Exclude the specified items.</summary>
     EXCLUDE = 1
 }

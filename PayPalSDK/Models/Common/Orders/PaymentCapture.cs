@@ -136,7 +136,7 @@ public class PaymentCapture
     [FluentSkippable]
     [JsonPropertyName("processor_response")]
     public ProcessorResponse? ProcessorResponse { get; set; }
-    
+
     /// <summary>
     /// Gets the parsed <see cref="DateTime"/> representation of <see cref="CreateTime"/>, if valid.
     /// </summary>
@@ -151,5 +151,7 @@ public class PaymentCapture
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(12, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

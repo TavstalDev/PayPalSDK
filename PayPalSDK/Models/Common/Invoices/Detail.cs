@@ -204,5 +204,7 @@ public class Detail
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(17, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

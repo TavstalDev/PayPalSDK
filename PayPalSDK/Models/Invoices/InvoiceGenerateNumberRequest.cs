@@ -14,7 +14,8 @@ public class InvoiceGenerateNumberRequest : HttpRequestBase<InvoiceGenerateNumbe
     /// Initializes a new instance of the <see cref="InvoiceGenerateNumberRequest"/> class.
     /// </summary>
     /// <param name="fetchId">Indicates whether the generated invoice number response should also include the invoice ID.</param>
-    public InvoiceGenerateNumberRequest(bool fetchId = false) : base(HttpMethod.Post, $"/v2/invoicing/generate-next-invoice-number")
+    public InvoiceGenerateNumberRequest(bool fetchId = false) : base(HttpMethod.Post,
+        $"/v2/invoicing/generate-next-invoice-number")
     {
         Content = JsonContent.Create(new InvoiceGenerateNumberRequestBody
         {

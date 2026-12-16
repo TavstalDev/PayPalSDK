@@ -44,7 +44,7 @@ public class EnvironmentBase
             throw new ArgumentException("Client secret cannot be null or empty.", nameof(clientSecret));
         if (string.IsNullOrEmpty(webUrl))
             throw new ArgumentException("Web URL cannot be null or empty.", nameof(webUrl));
-        
+
         BaseUrl = baseUrl;
         ClientId = clientId;
         ClientSecret = clientSecret;
@@ -59,6 +59,6 @@ public class EnvironmentBase
     {
         return Convert.ToBase64String(
             Encoding.UTF8.GetBytes($"{ClientId}:{ClientSecret}")
-            );
+        );
     }
 }

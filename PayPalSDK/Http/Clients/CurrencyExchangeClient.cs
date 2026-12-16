@@ -13,7 +13,9 @@ public sealed class CurrencyExchangeClient : ClientBase
     /// Initializes a new instance of the <see cref="CurrencyExchangeClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public CurrencyExchangeClient(IPayPalHttpClient client) : base(client) { }
+    public CurrencyExchangeClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a currency exchange quote based on the provided source and target currency details.
@@ -24,7 +26,8 @@ public sealed class CurrencyExchangeClient : ClientBase
     /// A result containing <see cref="CurrencyExchangeCreateResponseBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<CurrencyExchangeCreateResponseBody, ErrorResponse>> CreateAsync(CurrencyExchangeCreateRequestBody body, CancellationToken cancellationToken = default)
+    public async Task<Result<CurrencyExchangeCreateResponseBody, ErrorResponse>> CreateAsync(
+        CurrencyExchangeCreateRequestBody body, CancellationToken cancellationToken = default)
     {
         var request = new CurrencyExchangeCreateRequest(body);
         return await ExecuteAsync(request, cancellationToken);

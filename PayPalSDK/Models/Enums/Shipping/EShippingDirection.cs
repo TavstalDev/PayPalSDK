@@ -10,6 +10,7 @@ public enum EShippingDirection
 {
     /// <summary>Forward shipping direction.</summary>
     FORWARD = 0,
+
     /// <summary>Return shipping direction.</summary>
     RETURN = 1
 }

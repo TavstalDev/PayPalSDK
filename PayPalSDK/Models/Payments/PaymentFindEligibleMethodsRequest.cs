@@ -21,7 +21,7 @@ public class PaymentFindEligibleMethodsRequest : HttpRequestBase<EligibleMethodR
     {
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.PaymentFindEligibleMethodsRequestBody);
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

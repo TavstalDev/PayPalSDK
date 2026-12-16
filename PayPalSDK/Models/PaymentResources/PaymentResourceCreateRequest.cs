@@ -16,7 +16,7 @@ public class PaymentResourceCreateRequest : HttpRequestBase<PaymentResourceBody>
     /// <param name="body">
     /// The request payload containing the details required to create the payment resource.
     /// </param>
-    public PaymentResourceCreateRequest(PaymentResourceCreateRequestBody body) 
+    public PaymentResourceCreateRequest(PaymentResourceCreateRequestBody body)
         : base(HttpMethod.Post, $"/v1/checkout/payment-resources")
     {
         // Serialize and attach the request body using source-generated JSON metadata.

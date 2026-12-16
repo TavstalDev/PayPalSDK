@@ -16,7 +16,7 @@ public class DisputeAllowedResponseOptions
     [FluentSkippable]
     [JsonPropertyName("acknowledge_return_item")]
     public DisputeAcknowledgeReturnItem? AcknowledgeReturnItem { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the claim acceptance details in the dispute, including the types of claims that can be accepted.
     /// </summary>
@@ -24,7 +24,7 @@ public class DisputeAllowedResponseOptions
     [FluentSkippable]
     [JsonPropertyName("accept_claim")]
     public DisputeAcceptClaim? AcceptClaim { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the offer-making details in the dispute, including the types of offers that can be made.
     /// </summary>
@@ -37,5 +37,7 @@ public class DisputeAllowedResponseOptions
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

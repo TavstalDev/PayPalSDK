@@ -16,7 +16,7 @@ public class EligibleMethods
     [FluentSkippable]
     [JsonPropertyName("paypal")]
     public EligibleMethod? PayPal { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the Venmo payment method eligibility information.
     /// </summary>
@@ -24,7 +24,7 @@ public class EligibleMethods
     [FluentSkippable]
     [JsonPropertyName("venmo")]
     public EligibleMethod? Venmo { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the PayPal Credit payment method eligibility information.
     /// </summary>
@@ -32,7 +32,7 @@ public class EligibleMethods
     [FluentSkippable]
     [JsonPropertyName("paypal_credit")]
     public EligibleMethod? PayPalCredit { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the PayPal Pay Later payment method eligibility information.
     /// </summary>
@@ -45,5 +45,7 @@ public class EligibleMethods
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

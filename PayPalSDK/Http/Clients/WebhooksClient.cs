@@ -15,7 +15,9 @@ public sealed class WebhooksClient : ClientBase
     /// Initializes a new instance of <see cref="WebhooksClient"/>.
     /// </summary>
     /// <param name="client">The <see cref="IPayPalHttpClient"/> used to send HTTP requests.</param>
-    public WebhooksClient(IPayPalHttpClient client) : base(client) { }
+    public WebhooksClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a new webhook for the configured application.
@@ -26,7 +28,7 @@ public sealed class WebhooksClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing the created <see cref="WebhookBody"/>
     /// on success, or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<WebhookBody, ErrorResponse>> CreateAsync(WebhookCreateRequestBody body, 
+    public async Task<Result<WebhookBody, ErrorResponse>> CreateAsync(WebhookCreateRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new WebhookCreateRequest(body);
@@ -42,7 +44,8 @@ public sealed class WebhooksClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing the matching <see cref="WebhookBody"/>
     /// on success, or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<WebhookBody, ErrorResponse>> GetAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<Result<WebhookBody, ErrorResponse>> GetAsync(string id,
+        CancellationToken cancellationToken = default)
     {
         var request = new WebhookGetRequest(id);
         return await ExecuteAsync(request, cancellationToken);
@@ -59,7 +62,7 @@ public sealed class WebhooksClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing a <see cref="WebhookListResponseBody"/>
     /// on success, or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<WebhookListResponseBody, ErrorResponse>> ListAsync(string anchorType = "APPLICATION", 
+    public async Task<Result<WebhookListResponseBody, ErrorResponse>> ListAsync(string anchorType = "APPLICATION",
         CancellationToken cancellationToken = default)
     {
         var request = new WebhookListRequest(anchorType);
@@ -82,7 +85,7 @@ public sealed class WebhooksClient : ClientBase
         var request = new WebhookUpdateRequest(webhookId, body);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Deletes a webhook by its ID.
     /// </summary>
@@ -92,12 +95,13 @@ public sealed class WebhooksClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing <c>true</c> if deletion succeeds,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<bool, ErrorResponse>> DeleteAsync(string webhookId, CancellationToken cancellationToken = default)
+    public async Task<Result<bool, ErrorResponse>> DeleteAsync(string webhookId,
+        CancellationToken cancellationToken = default)
     {
         var request = new WebhookDeleteRequest(webhookId);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Verifies that a webhook event notification was sent by PayPal.
     /// </summary>
@@ -107,7 +111,7 @@ public sealed class WebhooksClient : ClientBase
     /// A <see cref="Result{TSuccess,TError}"/> containing <see cref="WebhookVerifyResponseBody"/>
     /// on success, or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<WebhookVerifyResponseBody, ErrorResponse>> VerifyAsync(WebhookVerifyRequestBody body, 
+    public async Task<Result<WebhookVerifyResponseBody, ErrorResponse>> VerifyAsync(WebhookVerifyRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new WebhookVerifyRequest(body);

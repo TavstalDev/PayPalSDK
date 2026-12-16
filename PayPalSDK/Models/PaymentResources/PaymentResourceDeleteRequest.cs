@@ -14,7 +14,8 @@ public class PaymentResourceDeleteRequest : HttpRequestBase
     /// <param name="id">
     /// The unique identifier of the payment resource to delete.
     /// </param>
-    public PaymentResourceDeleteRequest([StringLength(127)] string id) 
+    public PaymentResourceDeleteRequest([StringLength(127)] string id)
         : base(HttpMethod.Delete, $"/v1/checkout/payment-resources/{id}")
-    { }
+    {
+    }
 }

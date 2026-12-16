@@ -1,6 +1,7 @@
 # PayPalSDK
 
-A C# SDK for interacting with the PayPal API. It provides a clean, type-safe interface for common PayPal operations and supports both Sandbox and Live environments.
+A C# SDK for interacting with the PayPal API. It provides a clean, type-safe interface for common PayPal operations and
+supports both Sandbox and Live environments.
 
 ## Installation
 
@@ -16,7 +17,8 @@ Or search for `PayPalSDK` in the NuGet Package Manager in your IDE.
 
 ### GitHub Releases
 
-Download the latest package from the [GitHub Releases page](https://github.com/TavstalDev/PayPalSDK/releases/tag/v1.0.0).
+Download the latest package from
+the [GitHub Releases page](https://github.com/TavstalDev/PayPalSDK/releases/tag/v1.0.0).
 
 ## Features
 
@@ -155,6 +157,7 @@ var orderRequestBody = new OrderCreateRequestBody
     ]
 };
 ```
+
 </details>
 
 <details>
@@ -213,8 +216,10 @@ var orderRequestBody = OrderCreateRequestBodyBuilder
 
 ### 3. Send the request
 
-You can send requests using either the low-level pattern (directly calling `SendAsync` on the client and handling responses manually)
-or the high-level pattern (using domain-specific client wrappers like `Orders.CreateAsync` for a more streamlined experience).
+You can send requests using either the low-level pattern (directly calling `SendAsync` on the client and handling
+responses manually)
+or the high-level pattern (using domain-specific client wrappers like `Orders.CreateAsync` for a more streamlined
+experience).
 
 <details>
 <summary><b>Low-level pattern</b> (click to expand)</summary>
@@ -258,7 +263,8 @@ else
 
 </details>
 
-A new order will start with a CREATED status. To finish the payment, the buyer must approve the order through PayPal's checkout page. After that, you can capture the payment.
+A new order will start with a CREATED status. To finish the payment, the buyer must approve the order through PayPal's
+checkout page. After that, you can capture the payment.
 
 ---
 
@@ -266,11 +272,11 @@ A new order will start with a CREATED status. To finish the payment, the buyer m
 
 Full documentation is available on the [GitHub repository](https://github.com/TavstalDev/PayPalSDK):
 
-| Document | Description                    |
-|----------|--------------------------------|
+| Document                                                                                       | Description                    |
+|------------------------------------------------------------------------------------------------|--------------------------------|
 | [Getting Started](https://github.com/TavstalDev/PayPalSDK/blob/stable/docs/GETTING_STARTED.md) | Installation and first request |
-| [Examples](https://github.com/TavstalDev/PayPalSDK/blob/stable/docs/EXAMPLES.md) | Usage examples                 |
-| [API Status](https://github.com/TavstalDev/PayPalSDK/blob/stable/docs/API_STATUS.md) | Endpoint implementation status |
+| [Examples](https://github.com/TavstalDev/PayPalSDK/blob/stable/docs/EXAMPLES.md)               | Usage examples                 |
+| [API Status](https://github.com/TavstalDev/PayPalSDK/blob/stable/docs/API_STATUS.md)           | Endpoint implementation status |
 
 ---
 
@@ -279,13 +285,15 @@ Full documentation is available on the [GitHub repository](https://github.com/Ta
 This project is licensed under the **MIT License**.  
 See the [LICENSE](https://github.com/TavstalDev/PayPalSDK/blob/stable/LICENSE) file for more details.
 
-Attribution is appreciated but not required. If you use this SDK, please consider mentioning `TavstalDev/PayPalSDK` in your documentation.
+Attribution is appreciated but not required. If you use this SDK, please consider mentioning `TavstalDev/PayPalSDK` in
+your documentation.
 
 ---
 
 ## Issues & Support
 
-For bug reports or feature requests, please use the [GitHub issue tracker](https://github.com/TavstalDev/PayPalSDK/issues).
+For bug reports or feature requests, please use
+the [GitHub issue tracker](https://github.com/TavstalDev/PayPalSDK/issues).
 
 ---
 

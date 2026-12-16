@@ -13,7 +13,9 @@ public sealed class ProductCatalogClient : ClientBase
     /// Initializes a new instance of the <see cref="ProductCatalogClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public ProductCatalogClient(IPayPalHttpClient client) : base(client) { }
+    public ProductCatalogClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a new product in the catalog.
@@ -58,7 +60,8 @@ public sealed class ProductCatalogClient : ClientBase
     /// A result containing <see cref="ProductListBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<ProductListBody, ErrorResponse>> ListAsync(int pageSize = 10, int page = 1, bool totalRequired = false, 
+    public async Task<Result<ProductListBody, ErrorResponse>> ListAsync(int pageSize = 10, int page = 1,
+        bool totalRequired = false,
         CancellationToken cancellationToken = default)
     {
         var request = new ProductListRequest(pageSize, page, totalRequired);
@@ -75,7 +78,8 @@ public sealed class ProductCatalogClient : ClientBase
     /// A result containing <see langword="true"/> if the update succeeds,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<bool, ErrorResponse>> UpdateAsync(string id, List<UpdateOperation> body, CancellationToken cancellationToken = default)
+    public async Task<Result<bool, ErrorResponse>> UpdateAsync(string id, List<UpdateOperation> body,
+        CancellationToken cancellationToken = default)
     {
         var request = new ProductUpdateRequest(id, body);
         return await ExecuteAsync(request, cancellationToken);

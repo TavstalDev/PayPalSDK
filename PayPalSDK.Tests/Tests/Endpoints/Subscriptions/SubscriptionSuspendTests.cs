@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Subscriptions;
 
 public class SubscriptionSuspendTests : TestBase
 {
-    public SubscriptionSuspendTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Subscriptions/Suspend/sample1.json"]) { }
-    
+    public SubscriptionSuspendTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Subscriptions/Suspend/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Suspend an existing subscription")]
     public async Task SubscriptionSuspend_Sample1()
     {
@@ -19,7 +22,7 @@ public class SubscriptionSuspendTests : TestBase
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        
+
         _testOutputHelper.WriteLine("Subscription suspended successfully.");
     }
 }

@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Webhooks;
 
 public class WebhooksListTests : TestBase
 {
-    public WebhooksListTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Webhooks/List/sample1.json"]) { }
-    
+    public WebhooksListTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Webhooks/List/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - List All Webhooks")]
     public async Task WebhooksList_Sample1()
     {
@@ -21,7 +24,7 @@ public class WebhooksListTests : TestBase
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
         objectResponse!.Webhooks.Should().NotBeNull();
-        
+
         foreach (var webhook in objectResponse.Webhooks!)
         {
             _testOutputHelper.WriteLine("Id: " + webhook.Id);

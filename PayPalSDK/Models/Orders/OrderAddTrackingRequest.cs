@@ -15,7 +15,7 @@ public class OrderAddTrackingRequest : HttpRequestBase<OrderBody>
     /// </summary>
     /// <param name="orderId">The unique identifier of the PayPal order to which tracking information will be added.</param>
     /// <param name="requestBody">The <see cref="OrderTrackingRequestBody"/> containing the tracking details such as carrier, tracking number, and items.</param>
-    public OrderAddTrackingRequest(string orderId, OrderTrackingRequestBody requestBody) 
+    public OrderAddTrackingRequest(string orderId, OrderTrackingRequestBody requestBody)
         : base(HttpMethod.Post, $"/v2/checkout/orders/{orderId}/track")
     {
         Content = JsonContent.Create(requestBody, PayPalSDKJsonContext.Default.OrderTrackingRequestBody);

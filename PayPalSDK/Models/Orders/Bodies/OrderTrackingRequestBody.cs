@@ -19,7 +19,7 @@ public class OrderTrackingRequestBody
     [JsonPropertyName("tracking_number")]
     [Required]
     public string? TrackingNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the shipping carrier identifier.
     /// </summary>
@@ -32,7 +32,7 @@ public class OrderTrackingRequestBody
     [Required]
     [JsonPropertyName("carrier")]
     public ECarrier Carrier { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the name of the carrier if it is not in the standard list of carriers.
     /// </summary>
@@ -40,7 +40,7 @@ public class OrderTrackingRequestBody
     [FluentSkippable]
     [JsonPropertyName("carrier_name_other")]
     public string? CarrierNameOther { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the ID of the capture transaction for which tracking information is being provided.
     /// </summary>
@@ -48,7 +48,7 @@ public class OrderTrackingRequestBody
     [Required]
     [JsonPropertyName("capture_id")]
     public string? CaptureId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether PayPal should notify the payer about the shipment tracking update.
     /// </summary>
@@ -60,7 +60,7 @@ public class OrderTrackingRequestBody
     [FluentSkippable]
     [JsonPropertyName("notify_payer")]
     public bool NotifyPayer { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of items included in this shipment.
     /// </summary>
@@ -73,5 +73,7 @@ public class OrderTrackingRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

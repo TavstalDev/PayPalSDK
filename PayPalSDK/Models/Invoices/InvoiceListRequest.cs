@@ -17,7 +17,8 @@ public class InvoiceListRequest : HttpRequestBase<InvoiceListBody>
     /// <param name="totalRequired">Indicates whether the total count of invoices is required in the response. Defaults to false.</param>
     public InvoiceListRequest(string? fields = null, int page = 1, int pageSize = 20, bool totalRequired = false)
         :
-        base(HttpMethod.Get, $"/v2/invoicing/invoices?page={page}&page_size={pageSize}&total_required={totalRequired}{(fields != null ? $"&fields={fields}" : "")}")
+        base(HttpMethod.Get,
+            $"/v2/invoicing/invoices?page={page}&page_size={pageSize}&total_required={totalRequired}{(fields != null ? $"&fields={fields}" : "")}")
     {
         // No body required
     }

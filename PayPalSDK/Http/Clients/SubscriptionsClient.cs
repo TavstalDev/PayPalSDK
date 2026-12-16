@@ -16,7 +16,9 @@ public sealed class SubscriptionsClient : ClientBase
     /// Initializes a new instance of the <see cref="SubscriptionsClient"/> class.
     /// </summary>
     /// <param name="client">The shared PayPal HTTP client used to send requests.</param>
-    public SubscriptionsClient(IPayPalHttpClient client) : base(client) { }
+    public SubscriptionsClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Creates a new subscription.
@@ -27,7 +29,8 @@ public sealed class SubscriptionsClient : ClientBase
     /// A result containing the created <see cref="SubscriptionBody"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<SubscriptionBody, ErrorResponse>> CreateAsync(SubscriptionCreateRequestBody body, CancellationToken cancellationToken = default)
+    public async Task<Result<SubscriptionBody, ErrorResponse>> CreateAsync(SubscriptionCreateRequestBody body,
+        CancellationToken cancellationToken = default)
     {
         var request = new SubscriptionCreateRequest(body);
         return await ExecuteAsync(request, cancellationToken);
@@ -67,11 +70,14 @@ public sealed class SubscriptionsClient : ClientBase
     /// A result containing <see cref="SubscriptionListResponse"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<SubscriptionListResponse, ErrorResponse>> ListAsync(string? planIds = null, string? statuses = null, string? createdAfter = null, string? createdBefore = null, 
-        string? updatedAfter = null, string? updatedBefore = null, string? filter = null, int pageSize = 10, int page = 1, string[]? customerIds = null, 
+    public async Task<Result<SubscriptionListResponse, ErrorResponse>> ListAsync(string? planIds = null,
+        string? statuses = null, string? createdAfter = null, string? createdBefore = null,
+        string? updatedAfter = null, string? updatedBefore = null, string? filter = null, int pageSize = 10,
+        int page = 1, string[]? customerIds = null,
         CancellationToken cancellationToken = default)
     {
-        var request = new SubscriptionListRequest(planIds, statuses, createdAfter, createdBefore, updatedAfter, updatedBefore, filter, pageSize, page, customerIds);
+        var request = new SubscriptionListRequest(planIds, statuses, createdAfter, createdBefore, updatedAfter,
+            updatedBefore, filter, pageSize, page, customerIds);
         return await ExecuteAsync(request, cancellationToken);
     }
 
@@ -188,13 +194,14 @@ public sealed class SubscriptionsClient : ClientBase
     /// A result containing <see cref="SubscriptionListTransactionResponse"/> on success,
     /// or an <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<SubscriptionListTransactionResponse, ErrorResponse>> ListTransactionsAsync(string id, string startTime, string endTime,
+    public async Task<Result<SubscriptionListTransactionResponse, ErrorResponse>> ListTransactionsAsync(string id,
+        string startTime, string endTime,
         CancellationToken cancellationToken = default)
     {
         var request = new SubscriptionListTransactionRequest(id, startTime, endTime);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Activates a subscription plan.
     /// </summary>
@@ -207,20 +214,21 @@ public sealed class SubscriptionsClient : ClientBase
         var request = new SubscriptionPlanActivateRequest(id);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Creates a new subscription plan.
     /// </summary>
     /// <param name="body">The plan creation details.</param>
     /// <param name="cancellationToken">A token to cancel the asynchronous operation.</param>
     /// <returns>A result containing <see cref="SubscriptionPlanBody"/> on success, or an <see cref="ErrorResponse"/> on failure.</returns>
-    public async Task<Result<SubscriptionPlanBody, ErrorResponse>> CreatePlanAsync(SubscriptionPlanCreateRequestBody body,
+    public async Task<Result<SubscriptionPlanBody, ErrorResponse>> CreatePlanAsync(
+        SubscriptionPlanCreateRequestBody body,
         CancellationToken cancellationToken = default)
     {
         var request = new SubscriptionPlanCreateRequest(body);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Deactivates a subscription plan.
     /// </summary>
@@ -233,7 +241,7 @@ public sealed class SubscriptionsClient : ClientBase
         var request = new SubscriptionPlanDeactivateRequest(id);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Lists subscription plans with optional filtering and pagination.
     /// </summary>
@@ -243,13 +251,14 @@ public sealed class SubscriptionsClient : ClientBase
     /// <param name="totalRequired">Whether to include the total number of items in the response.</param>
     /// <param name="cancellationToken">A token to cancel the asynchronous operation.</param>
     /// <returns>A result containing <see cref="SubscriptionPlanListBody"/> on success, or an <see cref="ErrorResponse"/> on failure.</returns>
-    public async Task<Result<SubscriptionPlanListBody, ErrorResponse>> ListPlanAsync(string? productId = null, int pageSize = 10, int page = 1, bool totalRequired = false,
+    public async Task<Result<SubscriptionPlanListBody, ErrorResponse>> ListPlanAsync(string? productId = null,
+        int pageSize = 10, int page = 1, bool totalRequired = false,
         CancellationToken cancellationToken = default)
     {
         var request = new SubscriptionPlanListRequest(productId, pageSize, page, totalRequired);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Updates the pricing of a subscription plan.
     /// </summary>
@@ -263,7 +272,7 @@ public sealed class SubscriptionsClient : ClientBase
         var request = new SubscriptionPlanPricingUpdateRequest(id, body);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Retrieves the details of a subscription plan.
     /// </summary>
@@ -276,7 +285,7 @@ public sealed class SubscriptionsClient : ClientBase
         var request = new SubscriptionPlanShowRequest(id);
         return await ExecuteAsync(request, cancellationToken);
     }
-    
+
     /// <summary>
     /// Updates an existing subscription plan.
     /// </summary>

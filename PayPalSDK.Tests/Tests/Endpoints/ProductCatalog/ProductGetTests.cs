@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.ProductCatalog;
 
 public class ProductGetTests : TestBase
 {
-    public ProductGetTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Products/Get/sample1.json"]) { }
-    
+    public ProductGetTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Products/Get/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Show Product Details")]
     public async Task ProductGet_Sample1()
     {
@@ -22,7 +25,7 @@ public class ProductGetTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.Id);
         _testOutputHelper.WriteLine("Name: " + objectResponse.Name);
     }

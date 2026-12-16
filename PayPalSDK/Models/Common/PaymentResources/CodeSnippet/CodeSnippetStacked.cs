@@ -18,7 +18,7 @@ public class CodeSnippetStacked
     [JsonPropertyName("framework")]
     [Required]
     public ECodeSnippetFramework Framework { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the HTML or script content placed in the page head.
     /// </summary>
@@ -27,7 +27,7 @@ public class CodeSnippetStacked
     [JsonPropertyName("head")]
     [StringLength(9999)]
     public string? Head { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the main body content of the snippet.
     /// </summary>
@@ -36,7 +36,7 @@ public class CodeSnippetStacked
     [JsonPropertyName("body")]
     [StringLength(9999)]
     public string? Body { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the placement configuration for payment buttons.
     /// </summary>
@@ -50,5 +50,7 @@ public class CodeSnippetStacked
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

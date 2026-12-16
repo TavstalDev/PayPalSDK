@@ -10,8 +10,10 @@ public enum EMeasureUnit
 {
     /// <summary>Quantity-based measure unit.</summary>
     QUANTITY = 0,
+
     /// <summary>Hours-based measure unit.</summary>
     HOURS = 1,
+
     /// <summary>Monetary amount measure unit.</summary>
     AMOUNT = 2
 }

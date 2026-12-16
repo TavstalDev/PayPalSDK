@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Disputes;
 
 public class DisputesEscalateTests : TestBase
 {
-    public DisputesEscalateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Disputes/Escalate/sample1.json"]) { }
-    
+    public DisputesEscalateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Disputes/Escalate/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 200 - Escalate Dispute to Claim")]
     public async Task Escalate_Sample1()
     {
@@ -19,14 +22,14 @@ public class DisputesEscalateTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<DisputeEscalateRequestBody>();
         body.Should().NotBeNull();
-        
+
         var request = new DisputeEscalateRequest("PP-000-000-651-454", body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Links: " + objectResponse!.Links!.Count);
     }
 }

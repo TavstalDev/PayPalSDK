@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.ProductCatalog;
 
 public class ProductUpdateTests : TestBase
 {
-    public ProductUpdateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Products/Update/sample1.json"]) { }
-    
+    public ProductUpdateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Products/Update/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 204 - Patch Product")]
     public async Task ProductUpdate_Sample1()
     {
@@ -19,12 +22,12 @@ public class ProductUpdateTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<List<UpdateOperation>>();
         body.Should().NotBeNull();
-        
+
         var request = new ProductUpdateRequest("72255d4849af8ed6e0df1173", body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
-        
+
         _testOutputHelper.WriteLine("Successfully Updated");
     }
 }

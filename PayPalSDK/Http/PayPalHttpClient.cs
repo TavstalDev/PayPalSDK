@@ -19,9 +19,8 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
     private HttpClient _httpClient;
     private AccessToken? _accessToken;
     private string? _refreshToken;
-    
-    [FluentMember(0, "WithEnvironment")]
-    private EnvironmentBase _environment;
+
+    [FluentMember(0, "WithEnvironment")] private EnvironmentBase _environment;
 
     /// <summary>
     /// Configures the client to use the PayPal sandbox environment for testing.
@@ -33,7 +32,7 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
     {
         _environment = new SandboxEnvironment(clientId, clientSecret);
     }
-    
+
     /// <summary>
     /// Configures the client to use the PayPal live (production) environment.
     /// </summary>
@@ -44,11 +43,10 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
     {
         _environment = new LiveEnvironment(clientId, clientSecret);
     }
-    
-    [FluentMember(1, "WithOptions")]
-    [FluentSkippable]
+
+    [FluentMember(1, "WithOptions")] [FluentSkippable]
     private PayPalClientOptions _options;
-    
+
     /// <summary>
     /// Provides operations for retrieving and converting currency exchange rates.
     /// </summary>
@@ -169,13 +167,15 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
 
         if (!_httpClient.DefaultRequestHeaders.Contains("Accept"))
             _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
-        
+
         if (_options.EnableCompression)
             _httpClient.DefaultRequestHeaders.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));
 
         if (_httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
         {
-            var agent = _options.ApplicationName != null ? UserAgent.GetUserAgentHeader(_options.ApplicationName) : UserAgent.GetUserAgentHeader();
+            var agent = _options.ApplicationName != null
+                ? UserAgent.GetUserAgentHeader(_options.ApplicationName)
+                : UserAgent.GetUserAgentHeader();
             _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(agent);
         }
 
@@ -215,13 +215,15 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
 
         if (!_httpClient.DefaultRequestHeaders.Contains("Accept"))
             _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
-        
+
         if (_options.EnableCompression)
             _httpClient.DefaultRequestHeaders.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));
 
         if (_httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
         {
-            var agent = _options.ApplicationName != null ? UserAgent.GetUserAgentHeader(_options.ApplicationName) : UserAgent.GetUserAgentHeader();
+            var agent = _options.ApplicationName != null
+                ? UserAgent.GetUserAgentHeader(_options.ApplicationName)
+                : UserAgent.GetUserAgentHeader();
             _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(agent);
         }
 
@@ -257,7 +259,7 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
         });
         Initialize(_environment, client, opts);
     }
-    
+
     /// <summary>
     /// Disposes the underlying HttpClient instance.
     /// </summary>
@@ -266,8 +268,12 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
         try
         {
             _semaphore.Dispose();
-            _httpClient.Dispose(); 
-        }catch { /* ignored */}
+            _httpClient.Dispose();
+        }
+        catch
+        {
+            /* ignored */
+        }
     }
 
     /// <summary>
@@ -278,7 +284,8 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
     /// <param name="request">The HTTP request to send.</param>
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
     /// <returns>A task representing the asynchronous operation, containing the HTTP response.</returns>
-    public async Task<HttpResponseMessage> SendAsync(HttpRequestBase request, CancellationToken cancellationToken = default)
+    public async Task<HttpResponseMessage> SendAsync(HttpRequestBase request,
+        CancellationToken cancellationToken = default)
     {
         if (!request.Headers.ContainsKey("Authorization"))
         {
@@ -306,7 +313,7 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
                         newContent.Headers.TryAddWithoutValidation(header.Key, header.Value);
                 request.Content = newContent;
             }
-                
+
             try
             {
                 response = await _httpClient.SendAsync(request.ToHttpRequestMessage(), cancellationToken);
@@ -331,15 +338,18 @@ public sealed class PayPalHttpClient : IPayPalHttpClient, IDisposable
                 continue;
             }
 
-            if (((response.StatusCode == HttpStatusCode.TooManyRequests && _options.RetryOnRateLimit) || (int)response.StatusCode >= 500)
+            if (((response.StatusCode == HttpStatusCode.TooManyRequests && _options.RetryOnRateLimit) ||
+                 (int)response.StatusCode >= 500)
                 && i + 1 < _options.MaxRetries)
             {
                 response.Dispose();
                 await Task.Delay(_options.RetryDelay, cancellationToken);
                 continue;
             }
+
             break;
         }
+
         return response;
     }
 

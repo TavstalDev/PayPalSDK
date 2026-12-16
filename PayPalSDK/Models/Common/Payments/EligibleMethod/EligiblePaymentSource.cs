@@ -16,7 +16,7 @@ public class EligiblePaymentSource
     [FluentSkippable]
     [JsonPropertyName("paypal")]
     public EligiblePayPalSource? PayPal { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the Venmo payment source eligibility information.
     /// </summary>
@@ -29,5 +29,7 @@ public class EligiblePaymentSource
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

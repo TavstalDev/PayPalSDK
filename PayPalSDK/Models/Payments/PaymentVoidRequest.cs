@@ -18,7 +18,7 @@ public class PaymentVoidRequest : HttpRequestBase<AuthorizedPaymentBody>
     {
         // No body is required for voiding an authorization, so no content is set.
     }
-    
+
     /// <summary>
     /// Adds the PayPal Partner Attribution ID header to the request.
     /// </summary>

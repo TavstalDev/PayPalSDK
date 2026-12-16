@@ -23,7 +23,7 @@ public class DisputeAcceptClaimRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing the details required to accept the dispute claim.
     /// </param>
     public DisputeAcceptClaimRequest([StringLength(255)] string id, DisputeAcceptClaimRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/accept-claim")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/accept-claim")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeAcceptClaimRequestBody);

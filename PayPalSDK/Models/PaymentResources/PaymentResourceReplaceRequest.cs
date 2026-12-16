@@ -20,7 +20,7 @@ public class PaymentResourceReplaceRequest : HttpRequestBase
     /// <param name="body">
     /// The request payload containing the replacement payment resource details.
     /// </param>
-    public PaymentResourceReplaceRequest([StringLength(127)] string id, PaymentResourceReplaceRequestBody body) 
+    public PaymentResourceReplaceRequest([StringLength(127)] string id, PaymentResourceReplaceRequestBody body)
         : base(HttpMethod.Put, $"/v1/checkout/payment-resources/{id}")
     {
         // Serialize and attach the replacement payload using source-generated JSON metadata.

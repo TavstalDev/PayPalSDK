@@ -10,6 +10,7 @@ public enum EPaymentTaxType
 {
     /// <summary>Tax calculated as a percentage.</summary>
     PERCENTAGE = 0,
+
     /// <summary>Combined tax setting.</summary>
     PREFERENCE = 1
 }

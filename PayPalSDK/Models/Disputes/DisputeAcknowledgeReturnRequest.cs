@@ -23,7 +23,7 @@ public class DisputeAcknowledgeReturnRequest : HttpRequestBase<LinksResponseBody
     /// The request payload containing return acknowledgment details.
     /// </param>
     public DisputeAcknowledgeReturnRequest([StringLength(255)] string id, DisputeAcknowledgeReturnRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/acknowledge-return-item")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/acknowledge-return-item")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeAcknowledgeReturnRequestBody);

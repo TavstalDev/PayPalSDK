@@ -14,7 +14,9 @@ public sealed class TransactionSearchClient : ClientBase
     /// Initializes a new instance of <see cref="TransactionSearchClient"/>.
     /// </summary>
     /// <param name="client">The HTTP client used to communicate with PayPal APIs.</param>
-    public TransactionSearchClient(IPayPalHttpClient client) : base(client) { }
+    public TransactionSearchClient(IPayPalHttpClient client) : base(client)
+    {
+    }
 
     /// <summary>
     /// Retrieves a paginated list of transactions for the given date range with optional filters.
@@ -50,9 +52,12 @@ public sealed class TransactionSearchClient : ClientBase
         string? transactionId = null, string? transactionType = null, string? transactionStatus = null,
         string? transactionAmount = null, string? transactionCurrency = null, string? paymentInstrumentType = null,
         string? storeId = null, string? terminalId = null, string fields = "transaction_info",
-        string balanceAffectingRecordsOnly = "Y", int pageSize = 100, int pageNumber = 1, CancellationToken cancellationToken = default)
+        string balanceAffectingRecordsOnly = "Y", int pageSize = 100, int pageNumber = 1,
+        CancellationToken cancellationToken = default)
     {
-        var request = new TransactionListRequest(startDate, endDate, transactionId, transactionType, transactionStatus, transactionAmount, transactionCurrency, paymentInstrumentType, storeId, terminalId, fields, balanceAffectingRecordsOnly, pageSize, pageNumber);
+        var request = new TransactionListRequest(startDate, endDate, transactionId, transactionType, transactionStatus,
+            transactionAmount, transactionCurrency, paymentInstrumentType, storeId, terminalId, fields,
+            balanceAffectingRecordsOnly, pageSize, pageNumber);
         return await ExecuteAsync(request, cancellationToken);
     }
 
@@ -70,7 +75,8 @@ public sealed class TransactionSearchClient : ClientBase
     /// A <see cref="Result{TSuccess, TError}"/> containing <see cref="TransactionListBalanceResponseBody"/>
     /// on success, or <see cref="ErrorResponse"/> on failure.
     /// </returns>
-    public async Task<Result<TransactionListBalanceResponseBody, ErrorResponse>> ListBalancesAsync(string? asOfTime = null, string? currencyCode = null,
+    public async Task<Result<TransactionListBalanceResponseBody, ErrorResponse>> ListBalancesAsync(
+        string? asOfTime = null, string? currencyCode = null,
         CancellationToken cancellationToken = default)
     {
         var request = new TransactionListBalanceRequest(asOfTime, currencyCode);

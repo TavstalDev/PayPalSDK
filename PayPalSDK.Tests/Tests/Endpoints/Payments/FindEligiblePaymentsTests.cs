@@ -8,10 +8,15 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Payments;
 
 public class FindEligiblePaymentsTests : TestBase
 {
-    public FindEligiblePaymentsTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Payments/EligibleList/sample1.json", "Resources/Payments/EligibleList/sample2.json", 
-        "Resources/Payments/EligibleList/sample3.json", "Resources/Payments/EligibleList/sample4.json", "Resources/Payments/EligibleList/sample5.json", "Resources/Payments/EligibleList/sample6.json"]) { }
-    
-    
+    public FindEligiblePaymentsTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, [
+        "Resources/Payments/EligibleList/sample1.json", "Resources/Payments/EligibleList/sample2.json",
+        "Resources/Payments/EligibleList/sample3.json", "Resources/Payments/EligibleList/sample4.json",
+        "Resources/Payments/EligibleList/sample5.json", "Resources/Payments/EligibleList/sample6.json"
+    ])
+    {
+    }
+
+
     [Fact(DisplayName = "Sample 1 - 200 - Eligible Payment Methods - Exclude listed payment methods")]
     public async Task FindEligiblePayments_Sample1()
     {
@@ -21,18 +26,20 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
 
-        _testOutputHelper.WriteLine("Eligible Payment Methods: " + objectResponse?.EligibleMethods?.Venmo?.CanBeVaulted);
+        _testOutputHelper.WriteLine("Eligible Payment Methods: " +
+                                    objectResponse?.EligibleMethods?.Venmo?.CanBeVaulted);
     }
-    
-    [Fact(DisplayName = "Sample 2 - 400 - This request attempts to get payment methods but the request fails as it has invalid length (3 instead of 2) for customer's country_code.")]
+
+    [Fact(DisplayName =
+        "Sample 2 - 400 - This request attempts to get payment methods but the request fails as it has invalid length (3 instead of 2) for customer's country_code.")]
     public async Task FindEligiblePayments_Sample2()
     {
         var resource = _resources[1];
@@ -41,18 +48,18 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 3 - 401 - Example for unauthorized request.")]
     public async Task FindEligiblePayments_Sample3()
     {
@@ -62,18 +69,18 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 4 - 403 - Example for a forbidden request.")]
     public async Task FindEligiblePayments_Sample4()
     {
@@ -83,19 +90,20 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
-    [Fact(DisplayName = "Sample 5 - 422 - This request attempts to get payment methods but the request fails because the currency code passed doesn't exist.")]
+
+    [Fact(DisplayName =
+        "Sample 5 - 422 - This request attempts to get payment methods but the request fails because the currency code passed doesn't exist.")]
     public async Task FindEligiblePayments_Sample5()
     {
         var resource = _resources[4];
@@ -104,18 +112,18 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }
-    
+
     [Fact(DisplayName = "Sample 6 - 500 - Example for a request that fails for reasons internal to the server.")]
     public async Task FindEligiblePayments_Sample6()
     {
@@ -125,14 +133,14 @@ public class FindEligiblePaymentsTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<PaymentFindEligibleMethodsRequestBody>();
         body.Should().NotBeNull();
-        
-        var request = new  PaymentFindEligibleMethodsRequest(body!);
+
+        var request = new PaymentFindEligibleMethodsRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
         var objectResponse = await request.GetErrorResponseAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("Error Name: " + objectResponse!.Name);
         _testOutputHelper.WriteLine("Error Message: " + objectResponse.Message);
     }

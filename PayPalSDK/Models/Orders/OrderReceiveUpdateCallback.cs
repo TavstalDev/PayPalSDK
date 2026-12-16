@@ -14,7 +14,7 @@ public class OrderReceiveUpdateCallback : HttpRequestBase<OrderBody>
     /// Initializes a new instance of the <see cref="OrderReceiveUpdateCallback"/> class.
     /// </summary>
     /// <param name="requestBody">The <see cref="OrderUpdateCallbackRequestBody"/> containing the callback details and order update information to send to PayPal.</param>
-    public OrderReceiveUpdateCallback(OrderUpdateCallbackRequestBody requestBody) 
+    public OrderReceiveUpdateCallback(OrderUpdateCallbackRequestBody requestBody)
         : base(HttpMethod.Post, "/v2/checkout/orders/order-update-callback")
     {
         Content = JsonContent.Create(requestBody, PayPalSDKJsonContext.Default.OrderUpdateCallbackRequestBody);

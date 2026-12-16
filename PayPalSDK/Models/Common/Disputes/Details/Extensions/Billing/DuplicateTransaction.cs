@@ -16,7 +16,7 @@ public class DuplicateTransaction
     [FluentSkippable]
     [JsonPropertyName("received_duplicate")]
     public bool ReceivedDuplicate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the details of the original transaction that was duplicated in the dispute.
     /// </summary>
@@ -29,5 +29,7 @@ public class DuplicateTransaction
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

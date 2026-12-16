@@ -19,7 +19,7 @@ public class CreditNotProcessed
     [FluentSkippable]
     [JsonPropertyName("issue_type")]
     public EDisputeIssueType? IssueType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the agreed refund details for the credit not processed in the dispute.
     /// </summary>
@@ -43,7 +43,7 @@ public class CreditNotProcessed
     [FluentSkippable]
     [JsonPropertyName("cancellation_details")]
     public CancellationDetails? CancellationDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the details of the product for the credit not processed in the dispute.
     /// </summary>
@@ -51,7 +51,7 @@ public class CreditNotProcessed
     [FluentSkippable]
     [JsonPropertyName("product_details")]
     public ProductDetails? ProductDetails { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the details of the service for the credit not processed in the dispute.
     /// </summary>
@@ -64,5 +64,7 @@ public class CreditNotProcessed
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(6, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

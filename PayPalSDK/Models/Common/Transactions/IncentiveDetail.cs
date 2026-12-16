@@ -21,7 +21,7 @@ public class IncentiveDetail
     [JsonPropertyName("incentive_type")]
     [StringLength(500)]
     public string? IncentiveType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the specific incentive code associated with the promotion
     /// or offer.
@@ -31,7 +31,7 @@ public class IncentiveDetail
     [JsonPropertyName("incentive_code")]
     [StringLength(200)]
     public string? IncentiveCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the program code that identifies the incentive program
     /// under which the incentive was granted.
@@ -41,7 +41,7 @@ public class IncentiveDetail
     [JsonPropertyName("incentive_program_code")]
     [StringLength(100)]
     public string? IncentiveProgramCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the monetary amount of the incentive applied to the transaction.
     /// </summary>
@@ -54,5 +54,7 @@ public class IncentiveDetail
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

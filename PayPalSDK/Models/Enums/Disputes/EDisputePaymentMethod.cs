@@ -12,26 +12,32 @@ public enum EDisputePaymentMethod
     /// Cash payment method.
     /// </summary>
     CASH = 0,
+
     /// <summary>
     /// Credit card payment method.
     /// </summary>
     CREDIT_CARD = 1,
+
     /// <summary>
     /// Check payment method.
     /// </summary>
     CHECK = 2,
+
     /// <summary>
     /// PayPal payment method.
     /// </summary>
     PAYPAL = 3,
+
     /// <summary>
     /// Debit card payment method.
     /// </summary>
     DEBIT_CARD = 4,
+
     /// <summary>
     /// Gift card payment method.
     /// </summary>
     GIFT_CARD = 5,
+
     /// <summary>
     /// Bank transfer payment method.
     /// </summary>

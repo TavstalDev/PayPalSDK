@@ -16,7 +16,7 @@ public class Webhook
     [FluentSkippable]
     [JsonPropertyName("id")]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the name of the webhook event.
     /// </summary>
@@ -32,7 +32,7 @@ public class Webhook
     [FluentSkippable]
     [JsonPropertyName("description")]
     public string? Description { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the callback URL associated with the webhook.
     /// </summary>
@@ -40,7 +40,7 @@ public class Webhook
     [FluentSkippable]
     [JsonPropertyName("url")]
     public string? Url { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the status of the webhook event.
     /// </summary>
@@ -64,7 +64,7 @@ public class Webhook
     [FluentSkippable]
     [JsonPropertyName("event_types")]
     public List<WebhookEventType>? EventTypes { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the hypermedia links associated with the webhook.
     /// </summary>
@@ -77,5 +77,7 @@ public class Webhook
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

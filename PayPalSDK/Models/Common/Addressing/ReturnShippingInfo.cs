@@ -16,7 +16,7 @@ public class ReturnShippingInfo
     [FluentSkippable]
     [JsonPropertyName("save_to_profile")]
     public bool? SaveToProfile { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the return shipping address.
     /// </summary>
@@ -29,5 +29,7 @@ public class ReturnShippingInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

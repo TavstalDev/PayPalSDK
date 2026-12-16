@@ -17,7 +17,7 @@ public class DisputeShowDetailsRequest : HttpRequestBase<DisputeDetails>
     /// Maximum length is 255 characters.
     /// </param>
     public DisputeShowDetailsRequest([StringLength(255)] string id)
-        : base(HttpMethod.Get,  $"/v1/customer/disputes/{id}")
+        : base(HttpMethod.Get, $"/v1/customer/disputes/{id}")
     {
     }
 }

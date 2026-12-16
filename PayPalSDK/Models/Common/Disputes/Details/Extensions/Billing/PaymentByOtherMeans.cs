@@ -18,7 +18,7 @@ public class PaymentByOtherMeans
     [FluentSkippable]
     [JsonPropertyName("charge_different_from_original")]
     public bool ChargeDifferentFromOriginal { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether a duplicate payment was received in the dispute.
     /// </summary>
@@ -26,7 +26,7 @@ public class PaymentByOtherMeans
     [FluentSkippable]
     [JsonPropertyName("received_duplicate")]
     public bool ReceivedDuplicate { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment method used for the payment made by other means in the dispute.
     /// </summary>
@@ -34,7 +34,7 @@ public class PaymentByOtherMeans
     [FluentSkippable]
     [JsonPropertyName("payment_method")]
     public EDisputePaymentMethod? PaymentMethod { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the suffix of the payment instrument used for the payment made by other means in the dispute.
     /// </summary>
@@ -48,5 +48,7 @@ public class PaymentByOtherMeans
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

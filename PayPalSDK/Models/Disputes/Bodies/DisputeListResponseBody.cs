@@ -18,7 +18,7 @@ public class DisputeListResponseBody
     [FluentSkippable]
     [JsonPropertyName("items")]
     public List<Dispute>? Items { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the pagination links for navigating through the list of disputes.
     /// </summary>
@@ -31,5 +31,7 @@ public class DisputeListResponseBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

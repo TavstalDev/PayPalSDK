@@ -17,7 +17,7 @@ public class EligibleConstraint
     [FluentSkippable]
     [JsonPropertyName("constraint_type")]
     public EPaymentConstraintType? ConstraintType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment sources affected by this constraint.
     /// </summary>
@@ -30,5 +30,7 @@ public class EligibleConstraint
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(2, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

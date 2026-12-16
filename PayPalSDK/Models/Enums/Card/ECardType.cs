@@ -12,18 +12,22 @@ public enum ECardType
     /// Credit fund type.
     /// </summary>
     CREDIT = 0,
+
     /// <summary>
     /// Debit fund type.
     /// </summary>
     DEBIT = 1,
+
     /// <summary>
     /// Prepaid card type.
     /// </summary>
     PREPAID = 2,
+
     /// <summary>
     /// Store card type.
     /// </summary>
     STORE = 3,
+
     /// <summary>
     /// Unknown card type.
     /// </summary>

@@ -18,7 +18,7 @@ public class DisputeProvideEvidenceRequestBody
     [FluentSkippable]
     [JsonPropertyName("evidences")]
     public List<Evidence>? Evidences { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the return shipping address associated with the disputed item.
     /// </summary>
@@ -26,7 +26,7 @@ public class DisputeProvideEvidenceRequestBody
     [FluentSkippable]
     [JsonPropertyName("return_shipping_address")]
     public Address? ReturnShippingAddress { get; set; }
-    
+
     /// <summary>
     /// Gets or sets additional return shipping information, such as tracking details.
     /// </summary>
@@ -39,5 +39,7 @@ public class DisputeProvideEvidenceRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

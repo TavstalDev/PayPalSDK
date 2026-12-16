@@ -43,7 +43,7 @@ public class Link
     [FluentSkippable]
     [JsonPropertyName("method")]
     public EHttpMethod? Method { get; set; }
-    
+
     /// <summary>
     /// Returns a string representation of the <see cref="Link"/> instance.
     /// </summary>
@@ -56,5 +56,7 @@ public class Link
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

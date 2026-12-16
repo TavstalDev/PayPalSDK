@@ -8,8 +8,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Webhooks;
 
 public class WebhooksCreateTests : TestBase
 {
-    public WebhooksCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Webhooks/Create/sample1.json"]) { }
-    
+    public WebhooksCreateTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Webhooks/Create/sample1.json"])
+    {
+    }
+
     [Fact(DisplayName = "Sample 1 - 201 - Create Webhook")]
     public async Task WebhooksCreate_Sample1()
     {
@@ -19,14 +22,14 @@ public class WebhooksCreateTests : TestBase
         resource.JsonRequest.Should().NotBeNullOrEmpty();
         var body = resource.JsonRequest!.DeserializeJson<WebhookCreateRequestBody>();
         body.Should().NotBeNull();
-        
+
         var request = new WebhookCreateRequest(body!);
 
         var response = await client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.Created);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.Id);
         _testOutputHelper.WriteLine("Url: " + objectResponse.Url);
     }

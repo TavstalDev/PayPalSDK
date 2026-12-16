@@ -33,7 +33,7 @@ public class PhoneNumber
     [JsonPropertyName("national_number")]
     [StringLength(14)]
     public string? NationalNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the extension number of the phone number.
     /// </summary>
@@ -47,5 +47,7 @@ public class PhoneNumber
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

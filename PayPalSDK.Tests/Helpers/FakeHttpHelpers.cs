@@ -25,7 +25,7 @@ public static class FakeHttpHelpers
         var mockHandler = new MockHttpMessageHandler((request, _) => Task.FromResult(responder(request)));
         return new PayPalHttpClient(new SandboxEnvironment("test", "123"), new HttpClient(mockHandler));
     }
-    
+
     /// <summary>
     /// Reads and deserializes the HTTP content using the SDK's source-generated JSON context.
     /// </summary>
@@ -40,10 +40,11 @@ public static class FakeHttpHelpers
     {
         var typeInfo = (JsonTypeInfo<T>?)PayPalSDKJsonContext.Default.GetTypeInfo(typeof(T));
         if (typeInfo == null)
-            throw new InvalidOperationException($"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
+            throw new InvalidOperationException(
+                $"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
         return content.ReadFromJsonAsync(typeInfo, cancellationToken);
     }
-    
+
     /// <summary>
     /// Deserializes a JSON string using the SDK's source-generated JSON context.
     /// </summary>
@@ -57,7 +58,8 @@ public static class FakeHttpHelpers
     {
         var typeInfo = (JsonTypeInfo<T>?)PayPalSDKJsonContext.Default.GetTypeInfo(typeof(T));
         if (typeInfo == null)
-            throw new InvalidOperationException($"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
+            throw new InvalidOperationException(
+                $"Type {typeof(T).Name} is not registered in the provided JsonSerializerContext.");
         return JsonSerializer.Deserialize(json, typeInfo);
     }
 }

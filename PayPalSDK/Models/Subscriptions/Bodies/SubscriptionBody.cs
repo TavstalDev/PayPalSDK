@@ -50,7 +50,8 @@ public class SubscriptionBody
     [FluentSkippable]
     [JsonPropertyName("status_update_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? StatusUpdateTime { get; set; }
 
     /// <summary>
@@ -127,7 +128,8 @@ public class SubscriptionBody
     [FluentSkippable]
     [JsonPropertyName("start_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? StartTime { get; set; }
 
     /// <summary>
@@ -164,7 +166,8 @@ public class SubscriptionBody
     [FluentSkippable]
     [JsonPropertyName("create_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? CreateTime { get; set; }
 
     /// <summary>
@@ -177,7 +180,8 @@ public class SubscriptionBody
     [FluentSkippable]
     [JsonPropertyName("update_time")]
     [StringLength(64)]
-    [RegularExpression("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
+    [RegularExpression(
+        "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")]
     public string? UpdateTime { get; set; }
 
     /// <summary>
@@ -187,22 +191,22 @@ public class SubscriptionBody
     [FluentSkippable]
     [JsonPropertyName("plan")]
     public SubscriptionPlanBody? Plan { get; set; }
-    
+
     /// <summary>
     /// Gets the start time of the subscription as a nullable DateTime object.
     /// </summary>
     public DateTime? StartTimeAsDateTime => DateTimeHelper.FromISO8601(StartTime);
-    
+
     /// <summary>
     /// Gets the creation time of the subscription as a nullable DateTime object.
     /// </summary>
     public DateTime? CreateTimeAsDateTime => DateTimeHelper.FromISO8601(CreateTime);
-    
+
     /// <summary>
     /// Gets the last update time of the subscription as a nullable DateTime object.
     /// </summary>
     public DateTime? UpdateTimeAsDateTime => DateTimeHelper.FromISO8601(UpdateTime);
-    
+
     /// <summary>
     /// Gets the last status update time of the subscription as a nullable DateTime object.
     /// </summary>
@@ -212,5 +216,7 @@ public class SubscriptionBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(16, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

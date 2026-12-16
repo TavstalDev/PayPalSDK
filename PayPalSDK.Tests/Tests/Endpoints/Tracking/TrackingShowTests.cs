@@ -7,8 +7,11 @@ namespace Tavstal.PayPalSDK.Tests.Tests.Endpoints.Tracking;
 
 public class TrackingShowTests : TestBase
 {
-    public TrackingShowTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper, ["Resources/Tracking/Show/sample1.json"]) { }
-    
+    public TrackingShowTests(ITestOutputHelper testOutputHelper) : base(testOutputHelper,
+        ["Resources/Tracking/Show/sample1.json"])
+    {
+    }
+
 
     [Fact(DisplayName = "Sample 1 - 200 - Show Tracking Information")]
     public async Task TrackingShow_Sample1()
@@ -22,7 +25,7 @@ public class TrackingShowTests : TestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var objectResponse = await request.GetResponseBodyAsync(response);
         objectResponse.Should().NotBeNull();
-        
+
         _testOutputHelper.WriteLine("ID: " + objectResponse!.TransactionId);
     }
 }

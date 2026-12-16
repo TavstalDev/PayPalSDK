@@ -10,6 +10,7 @@ public enum EDiscountModePreference
 {
     /// <summary>One-time payment.</summary>
     ONE_TIME = 0,
+
     /// <summary>Save discount for future use.</summary>
     SAVE_FOR_FUTURE = 1
 }

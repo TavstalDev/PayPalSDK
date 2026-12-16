@@ -23,7 +23,7 @@ public class DisputeEscalateRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing escalation details for the dispute.
     /// </param>
     public DisputeEscalateRequest([StringLength(255)] string id, DisputeEscalateRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/escalate")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/escalate")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeEscalateRequestBody);

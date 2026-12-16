@@ -64,7 +64,7 @@ public sealed class Result<T, TError>
     /// <returns>The value returned by whichever function was executed.</returns>
     public TResult Match<TResult>(Func<T, TResult> onSuccess, Func<TError, TResult> onFailure)
         => IsSuccess ? onSuccess(Value) : onFailure(Error);
-    
+
     /// <summary>
     /// Executes one of the provided actions depending on the result state.
     /// </summary>
@@ -72,10 +72,10 @@ public sealed class Result<T, TError>
     /// <param name="onFailure">Action to execute when <see cref="IsError"/> is <c>true</c>.</param>
     public void Switch(Action<T> onSuccess, Action<TError> onFailure)
     {
-         if (IsSuccess) 
-             onSuccess(Value);
-         else 
-             onFailure(Error);
+        if (IsSuccess)
+            onSuccess(Value);
+        else
+            onFailure(Error);
     }
 
     /// <summary>

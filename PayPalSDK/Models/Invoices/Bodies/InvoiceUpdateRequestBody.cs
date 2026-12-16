@@ -34,7 +34,7 @@ public class InvoiceUpdateRequestBody
     [FluentSkippable]
     [JsonPropertyName("items")]
     public List<InvoiceItem>? Items { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the detailed information about the invoice.
     /// </summary>
@@ -66,7 +66,7 @@ public class InvoiceUpdateRequestBody
     [FluentSkippable]
     [JsonPropertyName("amount")]
     public InvoiceAmount? Amount { get; set; }
-    
+
     /// <summary>
     /// Gets or sets invoice behavior and presentation settings,
     /// such as payment terms, reminders, and display preferences.
@@ -80,5 +80,7 @@ public class InvoiceUpdateRequestBody
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

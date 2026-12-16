@@ -22,7 +22,7 @@ public class PlanPricingSchemeData
     [JsonPropertyName("pricing_model")]
     [Required]
     public EPlanPricingModel PricingModel { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the fixed price for this plan.
     /// </summary>
@@ -34,7 +34,7 @@ public class PlanPricingSchemeData
     [FluentSkippable]
     [JsonPropertyName("fixed_price")]
     public Money? FixedPrice { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the list of pricing tiers for this plan.
     /// </summary>
@@ -52,5 +52,7 @@ public class PlanPricingSchemeData
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

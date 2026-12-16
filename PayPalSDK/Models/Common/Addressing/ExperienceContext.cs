@@ -92,5 +92,7 @@ public class ExperienceContext
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(9, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

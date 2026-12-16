@@ -18,7 +18,7 @@ public class EligibleChannel
     [JsonPropertyName("browser_type")]
     [StringLength(30)]
     public string? BrowserType { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the client operating system reported by the client.
     /// </summary>
@@ -27,7 +27,7 @@ public class EligibleChannel
     [JsonPropertyName("client_os")]
     [StringLength(30)]
     public string? ClientOs { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the device type reported by the client.
     /// </summary>
@@ -41,5 +41,7 @@ public class EligibleChannel
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

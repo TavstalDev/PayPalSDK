@@ -9,7 +9,9 @@ namespace Tavstal.PayPalSDK.Serialization;
 /// Converts enum values to and from their JSON property names using <see cref="JsonPropertyNameAttribute"/>.
 /// </summary>
 /// <typeparam name="TEnum">The enum type to convert.</typeparam>
-public class JsonPropertyNameStringEnumConverter<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] TEnum> : JsonConverter<TEnum> where TEnum : struct, Enum
+public class JsonPropertyNameStringEnumConverter<
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] TEnum> : JsonConverter<TEnum>
+    where TEnum : struct, Enum
 {
     private readonly Dictionary<string, TEnum> _enumValues;
     private readonly Dictionary<TEnum, string> _enumNames;

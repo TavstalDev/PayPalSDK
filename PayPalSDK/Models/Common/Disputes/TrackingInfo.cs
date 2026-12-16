@@ -18,7 +18,7 @@ public class TrackingInfo
     [StringLength(255)]
     [Required]
     public string? CarrierName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the name of the carrier if it is not listed in the predefined options.
     /// </summary>
@@ -27,7 +27,7 @@ public class TrackingInfo
     [JsonPropertyName("carrier_name_other")]
     [StringLength(2000)]
     public string? CarrierNameOther { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the URL for tracking the shipment. This property is optional and can be null if no tracking URL is available.
     /// </summary>
@@ -35,7 +35,7 @@ public class TrackingInfo
     [FluentSkippable]
     [JsonPropertyName("tracking_url")]
     public string? TrackingUrl { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the tracking number associated with the shipment. This property is required and has a maximum length of 255 characters.
     /// </summary>
@@ -49,5 +49,7 @@ public class TrackingInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

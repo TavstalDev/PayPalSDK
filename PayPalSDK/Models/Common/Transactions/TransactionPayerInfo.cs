@@ -21,7 +21,7 @@ public class TransactionPayerInfo
     [JsonPropertyName("account_id")]
     [StringLength(13)]
     public string? AccountId { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer address verification status code.
     /// </summary>
@@ -30,7 +30,7 @@ public class TransactionPayerInfo
     [JsonPropertyName("address_status")]
     [StringLength(1)]
     public string? AddressStatus { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer account status code.
     /// </summary>
@@ -39,7 +39,7 @@ public class TransactionPayerInfo
     [JsonPropertyName("payer_status")]
     [StringLength(1)]
     public string? PayerStatus { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer's email address.
     /// </summary>
@@ -49,7 +49,7 @@ public class TransactionPayerInfo
     [StringLength(254)]
     [RegularExpression("^.+@[^\"\\-].+$")]
     public string? EmailAddress { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer's phone number information.
     /// </summary>
@@ -57,7 +57,7 @@ public class TransactionPayerInfo
     [FluentSkippable]
     [JsonPropertyName("phone_number")]
     public PhoneNumber? PhoneNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer's personal or business name details.
     /// </summary>
@@ -65,7 +65,7 @@ public class TransactionPayerInfo
     [FluentSkippable]
     [JsonPropertyName("payer_name")]
     public NameInfo? PayerName { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer's country code (ISO-3166-1 alpha-2 or <c>C2</c>).
     /// </summary>
@@ -75,7 +75,7 @@ public class TransactionPayerInfo
     [StringLength(2)]
     [RegularExpression("^([A-Z]{2}|C2)$")]
     public string? CountryCode { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payer's address details.
     /// </summary>
@@ -88,5 +88,7 @@ public class TransactionPayerInfo
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(8, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -23,7 +23,7 @@ public class DisputeProvideEvidenceRequest : HttpRequestBase<LinksResponseBody>
     /// The request payload containing evidence details for the dispute.
     /// </param>
     public DisputeProvideEvidenceRequest([StringLength(255)] string id, DisputeProvideEvidenceRequestBody body)
-        : base(HttpMethod.Post,  $"/v1/customer/disputes/{id}/provide-evidence")
+        : base(HttpMethod.Post, $"/v1/customer/disputes/{id}/provide-evidence")
     {
         // Sets the content of the HTTP request to the serialized JSON representation of the order creation details.
         Content = JsonContent.Create(body, PayPalSDKJsonContext.Default.DisputeProvideEvidenceRequestBody);

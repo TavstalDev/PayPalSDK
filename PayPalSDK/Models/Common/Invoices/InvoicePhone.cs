@@ -35,7 +35,7 @@ public class InvoicePhone
     [JsonPropertyName("national_number")]
     [StringLength(14)]
     public string? NationalNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the extension number of the phone number.
     /// </summary>
@@ -44,7 +44,7 @@ public class InvoicePhone
     [JsonPropertyName("extension_number")]
     [StringLength(15)]
     public string? ExtensionNumber { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the type of the phone.
     /// </summary>
@@ -60,5 +60,7 @@ public class InvoicePhone
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(4, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }

@@ -3,7 +3,7 @@
   "statusCode": 400,
   "request": {
     "intent": "CAPTURE",
-    "purchase_units": [] 
+    "purchase_units": []
   },
   "response": {
     "name": "INVALID_REQUEST",

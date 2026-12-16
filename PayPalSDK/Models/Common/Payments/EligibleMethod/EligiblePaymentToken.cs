@@ -16,7 +16,7 @@ public class EligiblePaymentToken
     [FluentSkippable]
     [JsonPropertyName("id")]
     public string? Id { get; set; }
-    
+
     /// <summary>
     /// Gets or sets the payment source details associated with this token.
     /// </summary>
@@ -24,7 +24,7 @@ public class EligiblePaymentToken
     [FluentSkippable]
     [JsonPropertyName("payment_source")]
     public EligiblePaymentSource? PaymentSource { get; set; }
-    
+
     /// <summary>
     /// Gets or sets a collection of HATEOAS links related to this payment token.
     /// </summary>
@@ -37,5 +37,7 @@ public class EligiblePaymentToken
     /// Fluent build method implementation
     /// </summary>
     [FluentMethod(3, "Build")]
-    public void Build() { }
+    public void Build()
+    {
+    }
 }
